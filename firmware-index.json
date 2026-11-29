@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-11-24T14:13:41Z",
+  "generated_at": "2026-11-29T13:04:58Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -1088,6 +1088,21 @@
       "board_source": "fw-loader --info on KitProg3 201610F9001E2400 (the board flashed with this exact hex, sha256 84cfc9b4...) reported KIT_PSE84_EVAL on 2026-11-24 20:50 +07",
       "description": "Eva Kit เฟิร์มแวร์ 1.12.3: แก้การสแกน Wi-Fi ครั้งแรกและการลบเครือข่ายที่บันทึกไว้",
       "release_tag": "fw-eva-mpy-v1.12.3"
+    },
+    {
+      "sku": "TESAIOT-CLAW-EPC2-MPY",
+      "firmware_uuid": "1b899225-533d-54c4-acae-d56188edb591",
+      "firmware_version": "1.13.0",
+      "board": "KIT_PSE84_EVAL",
+      "family": "CLAW",
+      "file": "tesaiot-claw-epc2-mpy__KIT_EVAL_EPC2__v1.13.0.hex",
+      "sha256": "b60579a995eb6aedd7bb73ec35bab23594bb8b3bb3c0098e19aa6455129be9a7",
+      "status": "OK",
+      "release": true,
+      "board_verified": true,
+      "board_source": "fw-loader --info on KitProg3 181F13F9001E2400 reported KIT_PSE84_EVAL on 2026-11-29 19:52 +07; that board was then flashed with this exact hex (sha256 b60579a9...) and tested on 2026-11-29 19:55-20:03 +07",
+      "description": "Eva Kit เฟิร์มแวร์ 1.13.0: ต่ออายุใบรับรองของบอร์ดโดยใช้กุญแจเดิม และแจ้งเมื่อ Scene ปฏิเสธการจับคู่",
+      "release_tag": "fw-eva-mpy-v1.13.0"
     }
   ]
 }
