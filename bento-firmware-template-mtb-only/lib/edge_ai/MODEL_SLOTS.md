@@ -31,7 +31,7 @@ inside a model.
 
 ## What the template already supplies
 
-The TESAIoT firmware template fills all 24 in `proj_cm55/modules/ai_models/`:
+The BENTO firmware template fills all 24 in `proj_cm55/modules/ai_models/`:
 
 - `model_motion.c`, `model_audio.c`, `model_radar.c` — **DEEPCRAFT™ Studio
   exports, © Imagimob AB, an Infineon Technologies company.** They are not
