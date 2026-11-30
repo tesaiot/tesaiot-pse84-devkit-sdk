@@ -75,8 +75,8 @@ static void trim_ascii(char *s, size_t maxlen)
 
 /* Strip '#' padding from card data.
  * Thai ID card raw APDU uses '#' (0x23) as field delimiter/padding:
- *   "นาย#วิรุฬห์##ศรีบริรักษ์" → "นาย วิรุฬห์ ศรีบริรักษ์"
- *   "Mr.#Wiroon##Sriborrirux"  → "Mr. Wiroon Sriborrirux"
+ *   "นาย#สมชาย##ใจดี" → "นาย สมชาย ใจดี"
+ *   "Mr.#Somchai##Jaidee"  → "Mr. Somchai Jaidee"
  * Safe for UTF-8 strings (0x23 never appears in multi-byte sequences). */
 static void strip_hash_padding(char *s)
 {

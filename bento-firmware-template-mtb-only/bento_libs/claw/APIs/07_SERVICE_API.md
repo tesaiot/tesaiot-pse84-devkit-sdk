@@ -1,6 +1,6 @@
 # 07 -- Service API
 
-BENTO PSoC Edge E84 Firmware SDK -- TACP Protocol, MicroPython Boot System, Filesystem, and Runtime Services
+TESAIoT PSE84 Edge AI SDK -- TACP Protocol, MicroPython Boot System, Filesystem, and Runtime Services
 
 ---
 

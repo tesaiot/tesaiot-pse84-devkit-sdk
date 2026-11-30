@@ -5,7 +5,7 @@
  *              and CM55 cores. Defines status struct, deferred flags, and
  *              shared memory layout for the TESAIoT Connectivity page.
  *
- * Author:      Wiroon Sriborrirux (BDH)
+ * Author:      TESAIoT Foundation
  *
  ******************************************************************************/
 

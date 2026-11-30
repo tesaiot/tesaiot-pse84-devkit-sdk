@@ -5,7 +5,7 @@
 *              Raw cy_secure_sockets TLS + HTTP/1.1 POST.
 *              Supports Scenario 3 (Bearer/API-key) and Scenario 4 (APISIX).
 *
-* Author:      Wiroon Sriborrirux (BDH)
+* Author:      TESAIoT Foundation
 ******************************************************************************/
 
 #ifndef TESAIOT_HTTPS_H

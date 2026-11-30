@@ -129,11 +129,10 @@ For licensing and technical support:
 
 ## Authors
 
-**Assoc. Prof. Wiroon Sriborrirux (BDH)**
+**TESAIoT Foundation**
 
 - Thai Embedded Systems Association (TESA)
-- TESAIoT Platform Creator
-- Email: wiroon@tesa.or.th
+- Website: https://tesaiot.com
 
 
 **TESAIoT Platform Developer Team**
@@ -146,7 +145,7 @@ For licensing and technical support:
 
 (c) 2025-2026 TESAIoT AIoT Foundation Platform. All rights reserved.
 
-Developed by Assoc. Prof. Wiroon Sriborrirux (BDH) and Thai Embedded Systems Association (TESA).
+Developed by TESAIoT Foundation and Thai Embedded Systems Association (TESA).
 
 Unauthorized use, copying, or distribution is prohibited.
 

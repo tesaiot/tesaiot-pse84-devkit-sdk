@@ -5,7 +5,7 @@ A self-contained library that makes Thai 2-tier diacritic clusters (e.g.
 renderers that do not implement OpenType GSUB/GPOS — LVGL bitmap fonts
 being the canonical case.
 
-Originally extracted from the BENTO PSoC Edge AI firmware (2026-05). Now
+Originally extracted from the TESAIoT PSoC Edge AI firmware (2026-05). Now
 structured for reuse outside BENTO too.
 
 ## The problem

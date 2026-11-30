@@ -9,7 +9,7 @@
  *******************************************************************************
  * SPDX-FileCopyrightText: 2025-2026 TESAIoT Foundation Platform
  *
- * \author Assoc. Prof. Wiroon Sriborrirux and TESA Developer Team
+ * \author TESAIoT Foundation and TESA Developer Team
  *
  * Link: https://tesaiot.github.io/developer-hub/
  ******************************************************************************/

@@ -2,7 +2,7 @@
 * File Name:   core_mqtt_config.h
 *
 * Description: Configuration macros for the MQTT library.
-*              Part of TESAIoT Secure Firmware for BENTO PSoC Edge E84.
+*              Part of TESAIoT Secure Firmware for TESAIoT PSoC Edge E84.
 *
 * Based on: pse84_tesaiot_client reference implementation
 ******************************************************************************/

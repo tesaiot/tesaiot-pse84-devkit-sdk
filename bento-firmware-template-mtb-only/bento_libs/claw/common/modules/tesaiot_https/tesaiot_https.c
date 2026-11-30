@@ -11,7 +11,7 @@
 *              - No heap allocation (all stack/static)
 *              - TLS handshake: reuses existing mbedTLS buffers (IN=6KB, OUT=2KB)
 *
-* Author:      Wiroon Sriborrirux (BDH)
+* Author:      TESAIoT Foundation
 ******************************************************************************/
 
 #include "tesaiot_https.h"

@@ -1,4 +1,4 @@
-# BENTO PSoC Edge E84 — Hardware Peripheral API Reference
+# TESAIoT PSoC Edge E84 — Hardware Peripheral API Reference
 
 Version: 2026.03 | Platform: PSoC Edge E84 (PSE84-xxx) | MicroPython 1.24 | ModusToolbox 3.6
 

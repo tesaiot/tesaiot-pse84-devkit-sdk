@@ -4,7 +4,7 @@ Reads USB gamepads on PSoC Edge E84 (**CM55**, SEGGER **emUSB-Host**), normalize
 every controller into one common 8-byte report, and ships it to **CM33** over IPC
 where the MicroPython `joystick` module exposes it to games and the REPL.
 
-Originally extracted from the BENTO PSoC Edge AI firmware
+Originally extracted from the TESAIoT PSoC Edge AI firmware
 (`refactor/joystick-lib-v2`, 2026-06-01) as a reusable 3-layer library. Extended
 2026-06-24 to multi-controller auto-detect (F310 + NUBWO NJ43).
 

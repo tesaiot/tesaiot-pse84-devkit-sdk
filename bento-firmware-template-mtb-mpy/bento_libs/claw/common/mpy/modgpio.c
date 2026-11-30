@@ -66,7 +66,7 @@ static const gpio_pin_def_t btn_table[] = {
      * that points at two things fails the only job it has.
      *
      * Reported as "SW1" until 2026-08-20, then "SW2" in this tree only;
-     * unified here on Wiroon's instruction. */
+     * unified here on the project lead's instruction. */
     { CYBSP_USER_BTN1_PORT, CYBSP_USER_BTN1_NUM, "USER Button 1" },
 
 };

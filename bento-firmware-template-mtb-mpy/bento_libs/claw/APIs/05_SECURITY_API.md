@@ -1,6 +1,6 @@
 # 05 -- Security API
 
-BENTO PSoC Edge E84 Firmware SDK -- OPTIGA Trust M, Hardware Security, and Cryptographic Operations
+TESAIoT PSE84 Edge AI SDK -- OPTIGA Trust M, Hardware Security, and Cryptographic Operations
 
 ---
 

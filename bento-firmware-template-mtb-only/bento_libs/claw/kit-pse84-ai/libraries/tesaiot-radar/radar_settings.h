@@ -8,7 +8,7 @@
  *******************************************************************************
  * (c) 2025, Infineon Technologies AG. All rights reserved.
  *
- * Modified for TESAIoT by Assoc. Prof. Wiroon Sriborrirux and TESA Developer Team.
+ * Modified for TESAIoT by TESAIoT Foundation and TESA Developer Team.
  *
  * Link: https://tesaiot.github.io/developer-hub/
  ******************************************************************************/

@@ -1,4 +1,4 @@
-# BENTO PSoC Edge E84 -- Sensor Driver C API Reference
+# TESAIoT PSoC Edge E84 -- Sensor Driver C API Reference
 
 **Library**: `libtesaiot_sensors.a`
 **Source**: `BENTO-TESAIoT-libraries/common/mpy/sensor_*.c`
@@ -1754,5 +1754,5 @@ if (was_running) {
 
 ---
 
-*BENTO PSoC Edge E84 Firmware -- Sensor Driver API v1.0*
+*TESAIoT PSoC Edge E84 Firmware -- Sensor Driver API v1.0*
 *Last updated: 2026-03-14*

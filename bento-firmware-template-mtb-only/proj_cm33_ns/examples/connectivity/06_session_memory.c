@@ -81,7 +81,7 @@ int example_mpy_secure_session_memory(void)
            claw_session_dirty() ? "true" : "false");
 
     /* ── Facts that outlive the conversation ─────────────────────────────── */
-    if (!claw_memory_set("owner", "Wiroon")) {
+    if (!claw_memory_set("owner", "TESAIoT")) {
         printf("  claw_memory_set() = false — the key-value store is full\r\n");
         return SDK_EX_REFUSED;
     }

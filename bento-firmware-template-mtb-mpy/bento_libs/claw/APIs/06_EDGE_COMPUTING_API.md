@@ -1,6 +1,6 @@
 # 06 -- Edge Computing API
 
-BENTO PSoC Edge E84 Firmware SDK -- DSP Filters, IMU Fusion, and Sensor Analytics
+TESAIoT PSE84 Edge AI SDK -- DSP Filters, IMU Fusion, and Sensor Analytics
 
 ---
 

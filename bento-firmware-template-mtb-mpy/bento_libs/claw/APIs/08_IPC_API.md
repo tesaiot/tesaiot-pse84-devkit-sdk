@@ -1,6 +1,6 @@
 # 08 -- IPC API Reference
 
-**BENTO PSoC Edge E84 Inter-Processor Communication Framework**
+**TESAIoT PSoC Edge E84 Inter-Processor Communication Framework**
 
 | Item | Detail |
 |------|--------|

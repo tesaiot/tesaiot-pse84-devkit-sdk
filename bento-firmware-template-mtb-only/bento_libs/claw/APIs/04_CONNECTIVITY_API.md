@@ -1,6 +1,6 @@
 # 04 -- Connectivity API
 
-BENTO PSoC Edge E84 Firmware SDK -- WiFi, MQTT, and Credential Storage
+TESAIoT PSE84 Edge AI SDK -- WiFi, MQTT, and Credential Storage
 
 ---
 

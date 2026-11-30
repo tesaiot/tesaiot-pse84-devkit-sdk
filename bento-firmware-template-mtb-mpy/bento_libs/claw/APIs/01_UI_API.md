@@ -1,4 +1,4 @@
-# BENTO PSoC Edge E84 — UI & Display API Reference
+# TESAIoT PSoC Edge E84 — UI & Display API Reference
 
 Version: 2026.03 | Platform: PSoC Edge E84 (PSE84-xxx) | LVGL 9.x | MicroPython 1.24
 

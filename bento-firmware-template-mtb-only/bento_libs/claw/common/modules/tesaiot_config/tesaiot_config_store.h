@@ -8,7 +8,7 @@
  *              Types (tesaiot_mode_t, tesaiot_config_t) are defined in
  *              ipc_tesaiot_defs.h (shared between CM33_NS and CM55).
  *
- * Author:      Wiroon Sriborrirux (BDH)
+ * Author:      TESAIoT Foundation
  *
  ******************************************************************************/
 

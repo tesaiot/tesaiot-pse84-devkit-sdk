@@ -147,7 +147,7 @@ Add to your project's Makefile:
 BENTO_SDK := ../../../BENTO-TESAIoT-SDK
 
 # Verify SDK exists
-$(if $(wildcard $(BENTO_SDK)/lib),,$(error BENTO SDK not found at $(BENTO_SDK)))
+$(if $(wildcard $(BENTO_SDK)/lib),,$(error TESAIoT SDK not found at $(BENTO_SDK)))
 
 # Headers
 INCLUDES += $(BENTO_SDK)/include/ipc

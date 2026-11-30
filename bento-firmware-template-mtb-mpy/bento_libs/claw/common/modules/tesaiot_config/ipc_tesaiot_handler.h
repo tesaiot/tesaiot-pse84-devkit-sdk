@@ -9,7 +9,7 @@
  *
  *              Architecture: ISR → semaphore → FreeRTOS task
  *
- * Author:      Wiroon Sriborrirux (BDH)
+ * Author:      TESAIoT Foundation
  *
  ******************************************************************************/
 

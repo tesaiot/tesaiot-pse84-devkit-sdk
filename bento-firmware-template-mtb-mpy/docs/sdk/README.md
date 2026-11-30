@@ -1,4 +1,4 @@
-# BENTO Firmware Stack, SDK reference
+# TESAIoT Firmware Stack, SDK reference
 
 One section per shipped archive. A function appears only if nm
 found it in the corresponding binary.

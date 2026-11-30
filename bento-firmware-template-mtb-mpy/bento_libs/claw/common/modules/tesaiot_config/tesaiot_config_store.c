@@ -10,7 +10,7 @@
  *              Comments (#) and empty lines are skipped.
  *              Unknown keys are silently ignored (forward compatible).
  *
- * Author:      Wiroon Sriborrirux (BDH)
+ * Author:      TESAIoT Foundation
  *
  ******************************************************************************/
 

@@ -1,6 +1,6 @@
 # Board Compatibility Matrix
 
-**BENTO PSoC Edge E84 — Cross-Board API Reference**
+**TESAIoT PSoC Edge E84 — Cross-Board API Reference**
 
 ---
 

@@ -5,7 +5,7 @@
  *              Used by tesaiot_config_store.c when no config file exists
  *              or when resetting to factory defaults.
  *
- * Author:      Wiroon Sriborrirux (BDH)
+ * Author:      TESAIoT Foundation
  *
  ******************************************************************************/
 

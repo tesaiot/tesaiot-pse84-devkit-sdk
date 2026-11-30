@@ -1,7 +1,7 @@
 /*******************************************************************************
  * File Name: page_animation.c
  *
- * Description: Lottie Animation demo page for BENTO PSoC Edge E84.
+ * Description: Lottie Animation demo page for TESAIoT PSoC Edge E84.
  *              Showcases ThorVG-powered vector animations with play/pause
  *              and animation selection controls.
  *

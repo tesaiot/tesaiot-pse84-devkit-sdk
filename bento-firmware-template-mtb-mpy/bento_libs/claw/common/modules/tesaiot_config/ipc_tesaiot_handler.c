@@ -9,7 +9,7 @@
  *              Architecture: ISR callback → binary semaphore → FreeRTOS task
  *              (same proven pattern as ipc_hsm_handler.c)
  *
- * Author:      Wiroon Sriborrirux (BDH)
+ * Author:      TESAIoT Foundation
  *
  ******************************************************************************/
 
