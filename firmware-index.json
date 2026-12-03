@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-03T17:23:43Z",
+  "generated_at": "2026-12-03T17:34:57Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -683,6 +683,21 @@
       "board_source": "fw-loader --info on KitProg3 0D0F1398012D2400 reported KIT_PSE84_AI on 2026-11-30 08:42 +07; that board was flashed with this exact hex (sha256 f49e402c...) and tested on the morning of 2026-11-30 (results 08:28 +07), then returned to 2.8.3",
       "description": "Dev Kit เฟิร์มแวร์ 2.8.5: แก้ความปลอดภัยของ mqtt บอร์ดที่จับคู่ตอน Scene เปิดโหมด TLS ใช้รหัสผ่านจากการจับคู่ผ่าน TLS เท่านั้น อัปเดตแล้วต้องจับคู่ใหม่",
       "release_tag": "fw-mpy-v2.8.5"
+    },
+    {
+      "sku": "TESAIOT-CLAW-AI-MPY-DEVKIT",
+      "firmware_uuid": "39db58bd-f159-522d-8d48-377512c21df3",
+      "firmware_version": "2.8.6",
+      "board": "KIT_PSE84_AI",
+      "family": "CLAW",
+      "file": "bento-micropython-devkit__KIT_PSE84_AI__v2.8.6.hex",
+      "sha256": "e675a35cdc2b303343f7d76826c7b40bb701adad12d6c969efd9d3ffeb3c0c81",
+      "status": "OK",
+      "release": true,
+      "board_verified": true,
+      "board_source": "fw-loader --info on KitProg3 0D0F1398012D2400 reported KIT_PSE84_AI on 2026-12-04 00:34 +07; that board was flashed with this exact hex (sha256 e675a35c...) and its display, on-screen version v2.8.6-mtb_mpy_c and stored pairing file were checked on 2026-12-04 00:32 +07",
+      "description": "Dev Kit เฟิร์มแวร์ 2.8.6: แป้นพิมพ์บนจอของหน้าต่างใส่รหัส Wi-Fi ตัวใหม่ กดปุ่มแล้วเห็นตัวอักษรเด้งขึ้น มีปุ่มปิดและลูกศรซ้ายขวา ปุ่มรูปตาดูรหัส และบอกเหตุผลเมื่อรหัสสั้นกว่า 8 ตัว ui.Keyboard ใช้แป้นชุดเดียวกันและมีปุ่ม TH กับ Enter",
+      "release_tag": "fw-mpy-v2.8.6"
     },
     {
       "sku": "TESAIOT-CLAW-EPC2-MPY",
