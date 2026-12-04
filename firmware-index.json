@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-04T05:03:11Z",
+  "generated_at": "2026-12-04T06:42:38Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -1193,6 +1193,21 @@
       "board_source": "fw-loader --info on KitProg3 181F13F9001E2400 reported KIT_PSE84_EVAL on 2026-12-04 00:23 +07; that board was flashed with this exact hex (sha256 b49aaeeb...) and its display and on-screen version 1.13.3 were checked on 2026-12-04 00:20 +07",
       "description": "Eva Kit เฟิร์มแวร์ 1.13.3: แป้นพิมพ์บนจอของหน้าใส่รหัส Wi-Fi ใช้ชุดเดียวกับ Dev Kit กดปุ่มแล้วเห็นตัวอักษรเด้งขึ้น มีปุ่มปิดและลูกศรซ้ายขวา และบอกเหตุผลเมื่อรหัสสั้นกว่า 8 ตัว",
       "release_tag": "fw-eva-mpy-v1.13.3"
+    },
+    {
+      "sku": "TESAIOT-CLAW-EPC2-MPY",
+      "firmware_uuid": "1b899225-533d-54c4-acae-d56188edb591",
+      "firmware_version": "1.13.4",
+      "board": "KIT_PSE84_EVAL",
+      "family": "CLAW",
+      "file": "tesaiot-claw-epc2-mpy__KIT_EVAL_EPC2__v1.13.4.hex",
+      "sha256": "8fe60af56d856011cb687970048c6a9d8f1be380ba31c5efa9b755a2b0ffa086",
+      "status": "OK",
+      "release": true,
+      "board_verified": true,
+      "board_source": "fw-loader --info on KitProg3 181F13F9001E2400 reported KIT_PSE84_EVAL on 2026-12-04, read before the flash at 13:18 +07; that board was flashed with this exact hex (sha256 8fe60af5...) at 13:33-13:38 +07, and its display (v1.13.4, Controls card) and a TLS 8886 connect, retained publish and refusals were checked at 13:38-13:39 +07",
+      "description": "Eva Kit เฟิร์มแวร์ 1.13.4: mqtt.connect(tls=True) ต่อ broker.bentoedge.com พอร์ต 8886 ด้วยชื่อผู้ใช้และรหัสผ่านของโปรแกรมเอง ตรวจใบรับรองและชื่อโฮสต์ และ mqtt.publish ส่งแบบ retain ได้ (retain=True)",
+      "release_tag": "fw-eva-mpy-v1.13.4"
     }
   ]
 }
