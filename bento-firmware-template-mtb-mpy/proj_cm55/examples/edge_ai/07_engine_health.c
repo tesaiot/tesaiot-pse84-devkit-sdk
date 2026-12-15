@@ -18,35 +18,23 @@
  *
  * READING THE DELTAS, IN THE ORDER THAT NARROWS IT FASTEST
  *
- *   feeds == 0        Nothing reached the model. The pipeline never started.
- *                     For an IMU model that is CM33 not pushing -- either the
- *                     rate request never landed or the sensor is not there. For
- *                     radar or mic it is the on-core source.
+ *   feeds == 0        Nothing reached the model. The pipeline never started:
+ *                     check that the model's sensor is present and running.
  *   dq_calls == 0     The inference task did not complete a pass. It is not
  *                     running: no model selected, or it is stuck inside one.
  *   dq_ok == 0 with dq_calls climbing
- *                     Passes happen, verdicts do not. Either the model's window
- *                     is not full yet (normal, briefly) or the NPU has stalled
+ *                     Passes happen, verdicts do not. Either the model is still
+ *                     starting (normal, briefly) or the NPU has stalled
  *                     -- this is the signature of a stalled NPU, and it is what
  *                     to key an alarm on.
  *   stale_drops rising
- *                     Verdicts were WITHHELD because the dequeue ran past the
- *                     Ethos-U wait bound. Read it as "how often a verdict was
- *                     withheld", NOT as an NPU health meter: the measurement is
- *                     wall clock, and the inference task sits below the GFX
- *                     task, so a long render frame or an XIP stall on the
- *                     shared flash pushes a perfectly good dequeue past the
- *                     threshold. It also stops counting once a stall wedges the
- *                     driver, because dequeue then fails before reaching the
- *                     check. Unlike the others it is cumulative for the BOOT
- *                     and survives a model switch.
+ *                     A diagnostic count of verdicts the engine did not
+ *                     publish. Cumulative for the BOOT and survives a model
+ *                     switch. Not proof on its own that the NPU misbehaved.
  *   npu_cycles flat
- *                     Coarse only. The middleware adds to it on the timeout
- *                     path too, so a rising count does not prove any particular
- *                     inference completed -- and a flat count does not prove
- *                     the NPU is dead, because the cycle counter is switched
- *                     off by a teardown and only turned back on deliberately.
- *                     Corroborate with dq_ok before blaming silicon.
+ *                     Coarse only: neither a rising nor a flat count proves
+ *                     anything about one inference. Corroborate with dq_ok
+ *                     before blaming silicon.
  *
  * THE STACK PAIR IS NOT A DELTA
  *
@@ -147,7 +135,7 @@ static void second_sample_cb(lv_timer_t *t)
                              " is stuck inside a model call");
         } else if (d_ok == 0u) {
             sdk_example_logf("VERDICT: passes happen, verdicts do not. Either"
-                             " the window is still filling, or the NPU has"
+                             " the model is still starting, or the NPU has"
                              " stalled -- this is that signature");
         } else {
             sdk_example_logf("VERDICT: healthy. %lu verdict(s) of %lu pass(es)"
@@ -156,9 +144,8 @@ static void second_sample_cb(lv_timer_t *t)
         }
 
         if (d_stale > 0u) {
-            sdk_example_logf("note: %lu verdict(s) withheld. Wall-clock, so a"
-                             " long render frame or an XIP stall counts here"
-                             " too -- not proof the NPU misbehaved",
+            sdk_example_logf("note: stale_drops +%lu. Diagnostic only,"
+                             " not proof the NPU misbehaved",
                              (unsigned long)d_stale);
         }
         if ((d_npu == 0u) && (d_ok > 0u)) {

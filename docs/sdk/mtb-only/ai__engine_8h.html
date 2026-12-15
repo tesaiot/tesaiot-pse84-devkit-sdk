@@ -200,7 +200,7 @@ Functions</h2></td></tr>
 <tr class="memitem:ga9d7f3831484b32c05384b5215a10263b" id="r_ga9d7f3831484b32c05384b5215a10263b"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="group__edge__ai__diagnostics.html#ga9d7f3831484b32c05384b5215a10263b">ai_engine_npu_cycles</a> (void)</td></tr>
 <tr class="memdesc:ga9d7f3831484b32c05384b5215a10263b"><td class="mdescLeft">&#160;</td><td class="mdescRight">NPU cycles accumulated so far; not proof any inference completed.  <br /></td></tr>
 <tr class="memitem:gafea8b2d9b6cd68d378b7b997029aa824" id="r_gafea8b2d9b6cd68d378b7b997029aa824"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="group__edge__ai__diagnostics.html#gafea8b2d9b6cd68d378b7b997029aa824">ai_engine_stale_drops</a> (void)</td></tr>
-<tr class="memdesc:gafea8b2d9b6cd68d378b7b997029aa824"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verdicts discarded past the Ethos-U wait bound; must stay flat while npu_cycles advances.  <br /></td></tr>
+<tr class="memdesc:gafea8b2d9b6cd68d378b7b997029aa824"><td class="mdescLeft">&#160;</td><td class="mdescRight">Diagnostic counter: verdicts the engine did not publish.  <br /></td></tr>
 <tr class="memitem:ga2ef5246ffe18f5fef0c84049d135d490" id="r_ga2ef5246ffe18f5fef0c84049d135d490"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="group__edge__ai__lifecycle.html#ga2ef5246ffe18f5fef0c84049d135d490">ai_engine_stack_free_words</a> (void)</td></tr>
 <tr class="memdesc:ga2ef5246ffe18f5fef0c84049d135d490"><td class="mdescLeft">&#160;</td><td class="mdescRight">All-time minimum of unused stack words; O(stack) scan — read at ~1 Hz at most.  <br /></td></tr>
 <tr class="memitem:ga0ee230bebbd60b68e06bb551a57a573b" id="r_ga0ee230bebbd60b68e06bb551a57a573b"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="group__edge__ai__diagnostics.html#ga0ee230bebbd60b68e06bb551a57a573b">ai_engine_last_init_rc</a> (void)</td></tr>
@@ -218,7 +218,7 @@ Functions</h2></td></tr>
 <tr class="memitem:ga3d883f6d58960e104f03d6fe2a4ad06c" id="r_ga3d883f6d58960e104f03d6fe2a4ad06c"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="group__edge__ai__sets.html#ga3d883f6d58960e104f03d6fe2a4ad06c">ai_engine_set_members</a> (uint8_t *idx, uint32_t max)</td></tr>
 <tr class="memdesc:ga3d883f6d58960e104f03d6fe2a4ad06c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registry indices of the ACTIVE set's members; test each member's sensor.  <br /></td></tr>
 <tr class="memitem:ga45b49abd7af668c38f435e2a84286608" id="r_ga45b49abd7af668c38f435e2a84286608"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="group__edge__ai__results.html#ga45b49abd7af668c38f435e2a84286608">ai_engine_mic_settling</a> (void)</td></tr>
-<tr class="memdesc:ga45b49abd7af668c38f435e2a84286608"><td class="mdescLeft">&#160;</td><td class="mdescRight">True for a few seconds after a set starts, while its inputs settle; verdicts are withheld.  <br /></td></tr>
+<tr class="memdesc:ga45b49abd7af668c38f435e2a84286608"><td class="mdescLeft">&#160;</td><td class="mdescRight">True for a few seconds after a set starts.  <br /></td></tr>
 <tr class="memitem:ga3603f78569954c82d380989caadfcaac" id="r_ga3603f78569954c82d380989caadfcaac"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="group__edge__ai__results.html#ga3603f78569954c82d380989caadfcaac">ai_engine_mic_settle_pct</a> (void)</td></tr>
 <tr class="memdesc:ga3603f78569954c82d380989caadfcaac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settle progress 0..100; only meaningful inside a set (100 otherwise).  <br /></td></tr>
 </table>
@@ -279,7 +279,7 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>MIC every microphone model at once. ROOM radar plus the microphone models that suit a room. INTRUDER motion, radar and the alarm models. Contains an IMU model, so starting it raises the CM33 sensor push rate for the session. </p>
+<p>MIC the microphone models. ROOM radar plus the microphone models that suit a room. INTRUDER motion, radar and the alarm models. Starting it sets the accelerometer to 50 Hz for the session. </p>
 
 </div>
 </div>
@@ -308,7 +308,7 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Every registered model at once — the widest watch. </p>
+<p>Every registered model. </p>
 
 </div>
 </div>
@@ -341,9 +341,9 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Sensor pipeline a model consumes. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ad9ddc07b091aca199ea293e003c5f4dba09789e4f9d364c52d4df9702df364e55" name="ad9ddc07b091aca199ea293e003c5f4dba09789e4f9d364c52d4df9702df364e55"></a>AI_SENSOR_IMU&#160;</td><td class="fielddoc"><p>BMI270 accel+gyro via ipc_sensorhub (CM33-owned) </p>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ad9ddc07b091aca199ea293e003c5f4dba09789e4f9d364c52d4df9702df364e55" name="ad9ddc07b091aca199ea293e003c5f4dba09789e4f9d364c52d4df9702df364e55"></a>AI_SENSOR_IMU&#160;</td><td class="fielddoc"><p>accelerometer + gyroscope (BMI270) </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad9ddc07b091aca199ea293e003c5f4dba6cc0b58a38f74e3d5cf8a247f3583f06" name="ad9ddc07b091aca199ea293e003c5f4dba6cc0b58a38f74e3d5cf8a247f3583f06"></a>AI_SENSOR_RADAR&#160;</td><td class="fielddoc"><p>BGT60TR13C frames from the CM55 radar task </p>
+<tr><td class="fieldname"><a id="ad9ddc07b091aca199ea293e003c5f4dba6cc0b58a38f74e3d5cf8a247f3583f06" name="ad9ddc07b091aca199ea293e003c5f4dba6cc0b58a38f74e3d5cf8a247f3583f06"></a>AI_SENSOR_RADAR&#160;</td><td class="fielddoc"><p>radar (BGT60TR13C) </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ad9ddc07b091aca199ea293e003c5f4dbaa61b3c104bb95cc4f74c806fd2c3e17a" name="ad9ddc07b091aca199ea293e003c5f4dbaa61b3c104bb95cc4f74c806fd2c3e17a"></a>AI_SENSOR_MIC&#160;</td><td class="fielddoc"><p>PDM microphone front-end (audio_pdm.c) </p>
 </td></tr>

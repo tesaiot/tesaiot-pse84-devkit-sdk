@@ -136,7 +136,7 @@ Functions</h2></td></tr>
 <tr class="memitem:ga7f674354b6b0e3edef4d796164697814" id="r_ga7f674354b6b0e3edef4d796164697814"><td class="memItemLeft">const <a class="el" href="structai__model__desc__t.html">ai_model_desc_t</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ga7f674354b6b0e3edef4d796164697814">ai_engine_model</a> (uint32_t index)</td></tr>
 <tr class="memdesc:ga7f674354b6b0e3edef4d796164697814"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registry entry, NULL if out of range — and NULL for a set pseudo-index.  <br /></td></tr>
 <tr class="memitem:ga45b49abd7af668c38f435e2a84286608" id="r_ga45b49abd7af668c38f435e2a84286608"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga45b49abd7af668c38f435e2a84286608">ai_engine_mic_settling</a> (void)</td></tr>
-<tr class="memdesc:ga45b49abd7af668c38f435e2a84286608"><td class="mdescLeft">&#160;</td><td class="mdescRight">True for a few seconds after a set starts, while its inputs settle; verdicts are withheld.  <br /></td></tr>
+<tr class="memdesc:ga45b49abd7af668c38f435e2a84286608"><td class="mdescLeft">&#160;</td><td class="mdescRight">True for a few seconds after a set starts.  <br /></td></tr>
 <tr class="memitem:ga3603f78569954c82d380989caadfcaac" id="r_ga3603f78569954c82d380989caadfcaac"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ga3603f78569954c82d380989caadfcaac">ai_engine_mic_settle_pct</a> (void)</td></tr>
 <tr class="memdesc:ga3603f78569954c82d380989caadfcaac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settle progress 0..100; only meaningful inside a set (100 otherwise).  <br /></td></tr>
 </table>
@@ -250,9 +250,9 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>True for a few seconds after a set starts, while its inputs settle; verdicts are withheld. </p>
-<p>True for a few seconds after a set starts, while its inputs settle. Verdicts are withheld until it returns false; show it rather than silent zero bars.</p>
-<dl class="section user"><dt>Contract</dt><dd>True for a few seconds after a set starts, while the set's inputs settle; verdicts are <b>withheld</b> until it returns false. Show progress rather than silent zero bars — and <b>keep the stats line updating during the settle</b>, otherwise an NPU stall in that period is invisible. False outside a set. </dd></dl>
+<p>True for a few seconds after a set starts. </p>
+<p>True for a few seconds after a set starts. Show a "starting" state while it is true rather than empty result bars.</p>
+<dl class="section user"><dt>Contract</dt><dd>True for a few seconds after a set starts. Show progress rather than empty bars, and <b>keep the stats line updating</b> during that time, otherwise an NPU stall in that period is invisible. False outside a set.</dd></dl>
 <dl class="section user"><dt>Variant</dt><dd>mtb-mpy and mtb-only </dd></dl>
 
 </div>

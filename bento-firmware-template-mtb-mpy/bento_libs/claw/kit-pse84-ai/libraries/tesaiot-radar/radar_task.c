@@ -246,22 +246,12 @@ static cy_rslt_t radar_hw_init(void)
 
 #if defined(BENTO_HAS_EDGE_AI) && (BENTO_HAS_EDGE_AI == 1)
 /*******************************************************************************
- * Edge AI chirp snapshot
+ * Edge AI chirp feed
  *
- * Single writer (this radar task) / single reader (the CM55 Edge AI engine).
- * Publishes the newest raw int16 128-sample chirp under a seqlock so the reader
- * never sees a torn frame — same shape as radar_dsp_snapshot. The whole block is
- * gated on BENTO_HAS_EDGE_AI so Eva/Game (no Edge AI) build byte-identical: the
- * shared lib rebuild those projects incur adds nothing to their image.
+ * radar_ai_frame_next() hands the radar chirps to the Edge AI radar model, in
+ * order. Compiled only when BENTO_HAS_EDGE_AI is set, so images without Edge
+ * AI are unchanged.
  ******************************************************************************/
-/* Ring of the last 8 chirps, drained IN ORDER by the reader. A single
- * latest-chirp slot lost every chirp but the last of each processing burst
- * (measured: the model received 88/s of the radar's 200/s), which stretched
- * the inter-chirp time axis the DEEPCRAFT net keys on — Push hypersensitivity,
- * Circle never recognised. The temporal model needs EVERY chirp, consecutively,
- * exactly as the reference enqueues its ring. Single writer (radar task) /
- * single reader (ai_engine); lock-free, bounded, no spin (the old unbounded
- * seqlock retry livelocked the prio-4 reader against this prio-3 writer). */
 #define RADAR_AI_RING_DEPTH   (8u)                 /* power of two */
 static int16_t           s_ai_ring[RADAR_AI_RING_DEPTH][RADAR_DSP_N];
 static volatile uint32_t s_ai_wr = 0U;             /* monotonic chirp count */
@@ -508,9 +498,7 @@ static void radar_process_data(void)
         radar_dsp_process(dsp_frame, RADAR_DSP_N);
 
 #if defined(BENTO_HAS_EDGE_AI) && (BENTO_HAS_EDGE_AI == 1)
-        /* Publish this raw chirp for the Edge AI radar model (the CM55 engine
-         * reads it). The model wants the raw int16 ADC value — no scaling
-         * here; the engine casts to float x1.0 per Infineon's reference. */
+        /* Hand this raw chirp to the Edge AI radar model. */
         radar_ai_frame_publish(dsp_frame, RADAR_DSP_N);
 #endif
         s_frames_total++;   /* liveness tick for the stall watchdog (all builds) */

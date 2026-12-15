@@ -36,9 +36,9 @@ extern "C" {
 
 /** Sensor pipeline a model consumes. */
 typedef enum {
-    AI_SENSOR_IMU = 0,      /**< BMI270 accel+gyro via ipc_sensorhub (CM33-owned) */
-    AI_SENSOR_RADAR,        /**< BGT60TR13C frames from the CM55 radar task       */
-    AI_SENSOR_MIC,          /**< PDM microphone front-end (audio_pdm.c)                           */
+    AI_SENSOR_IMU = 0,      /**< accelerometer + gyroscope (BMI270)               */
+    AI_SENSOR_RADAR,        /**< radar (BGT60TR13C)                               */
+    AI_SENSOR_MIC,          /**< PDM microphone                                   */
 } ai_sensor_t;
 
 /** One entry in the compiled-in model registry. */
@@ -97,14 +97,14 @@ typedef struct {
  *  sends 13 is told 253. */
 #define AI_PARALLEL_MIC  (255)
 
-/** MIC       every microphone model at once.
+/** MIC       the microphone models.
  *  ROOM      radar plus the microphone models that suit a room.
- *  INTRUDER  motion, radar and the alarm models. Contains an IMU model, so
- *            starting it raises the CM33 sensor push rate for the session. */
+ *  INTRUDER  motion, radar and the alarm models. Starting it sets the
+ *            accelerometer to 50 Hz for the session. */
 #define AI_PARALLEL_ROOM      (254)
 #define AI_PARALLEL_INTRUDER  (253)
 
-/** Every registered model at once — the widest watch. */
+/** Every registered model. */
 #define AI_PARALLEL_ALL       (252)
 
 /** Lowest pseudo-index in use; anything at or above this is a set, not a model.
@@ -211,7 +211,7 @@ uint32_t ai_engine_dq_ok(void);
 uint32_t ai_engine_dq_calls(void);
 
 /** Set the accelerometer feed interval (20 = 50 Hz model rate, 100 = 10 Hz
- *  dashboard). Callable from any CM55 task; it also resumes the sensor push.
+ *  dashboard). Callable from any CM55 task.
  *  Call it on its own: an ai_engine_resume_sensor() issued right after it can
  *  cancel it. */
 void ai_engine_set_sensor_rate(uint32_t interval_ms);
@@ -231,24 +231,13 @@ uint32_t ai_engine_init_calls(void);
  *  the inference task went into one and did not come out. */
 uint32_t ai_engine_init_returns(void);
 
-/** NPU cycles accumulated so far. A coarse "is the NPU working" reading only —
- *  the middleware adds to it on the timeout path as well, so it does NOT prove
- *  any particular inference completed. Use ai_engine_stale_drops() for that. */
+/** NPU cycles accumulated so far. A coarse activity reading only; it does not
+ *  prove that any particular inference completed. */
 uint64_t ai_engine_npu_cycles(void);
 
-/** Verdicts discarded because their dequeue ran past the Ethos-U wait bound and
- *  so could only be carrying the previous frame's output tensor.
- *
- *  Read it as "how often a verdict was withheld", not as an NPU health meter.
- *  The measurement is wall clock, which cannot separate "the NPU did not answer"
- *  from "the inference task did not run": a busy display or an XIP stall on the
- *  shared SMIF can delay a perfectly good dequeue past the threshold. It also
- *  stops counting once a stall wedges the driver, because dequeue then fails
- *  outright and never reaches the check.
- *
- *  The signature of a stalling NPU remains ai_engine_dq_ok() frozen while
- *  ai_engine_dq_calls() climbs. Cumulative for the boot — deliberately not
- *  cleared on a model switch, unlike the pipeline counters. */
+/** Diagnostic counter: verdicts the engine did not publish. Cumulative for
+ *  the boot. To check for a stall, compare ai_engine_dq_ok() with
+ *  ai_engine_dq_calls() (see examples/edge_ai/07_engine_health.c). */
 uint32_t ai_engine_stale_drops(void);
 
 /** Unused words left in the inference task's stack (all-time minimum); 0 if the
@@ -308,9 +297,8 @@ static inline int ai_result_top_positive(const ai_result_t *r, uint8_t *which)
     return pct;
 }
 
-/** True for a few seconds after a set starts, while its inputs settle.
- *  Verdicts are withheld until it returns false; show it rather than silent
- *  zero bars. */
+/** True for a few seconds after a set starts. Show a "starting" state while
+ *  it is true rather than empty result bars. */
 bool ai_engine_mic_settling(void);
 
 /** Settle progress, 0..100, for a caller that wants to show it moving. */

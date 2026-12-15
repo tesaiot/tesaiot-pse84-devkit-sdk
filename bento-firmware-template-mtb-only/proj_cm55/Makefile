@@ -463,10 +463,7 @@ EDGE_AI_MODEL ?= combo
 # kernels, so the ML_INT8x8/ML_FLOAT32 components gate nothing but the
 # middleware's MTB_ML_DATA_T pointer typedef (its run path is runtime-typed).
 # The float32 radar net therefore executes correctly in this int8-typed image
-# (on CPU float kernels; the int8 nets use the U55). The on-board radar failure
-# that once looked like a kernel mismatch was actually an unbounded seqlock spin
-# in radar_ai_frame_snapshot (reader prio 4 starving writer prio 3 — fixed with
-# bounded retries in Claw radar_task.c).
+# (on CPU float kernels; the int8 nets use the U55).
 ifeq ($(EDGE_AI_MODEL),combo)
 # cough/alarm/siren are Infineon DEEPCRAFT audio READY-MODELS, each shipped as a
 # prebuilt eval library (modules/ai_models/*_lib_eval.a) — no source. cough +
@@ -494,8 +491,8 @@ DEFINES+=CY_ML_MODEL_MEM=.ml_weights
 else
 DEFINES+=CY_ML_MODEL_MEM=.cy_socmem_data
 endif
-# Tensor arena placement. Normally the arenas (audio 46 KB + motion 23 KB + radar
-# 22 KB) stay in .cy_socmem_data below the wall. But the 6-model combo also links
+# Tensor arena placement. Normally the tensor arenas stay in .cy_socmem_data
+# below the wall. But the 6-model combo also links
 # three ready-model eval .a's (cough + alarm + siren), whose ~37 KB of FFT/cbuffer
 # .text below the wall raises the .cy_socmem_data LOAD address until its ~125 KB
 # (USB config + those arenas) crosses the .fw_identity wall at 0x60900000
@@ -528,13 +525,8 @@ COMPONENTS+=U55 ML_TFLM
 # under build/.../third_party/COMPONENT_U55/), and the macro is #ifndef-guarded,
 # so a project define reaches it.
 #
-# What the bound actually buys, stated exactly: on timeout the driver's own
-# recovery is dead code — ethosu_driver.c:563 tests `ret < 0`, but
-# mtb_ml_sem_take (mtb_ml_rtos.c:144-160) returns cy_rslt_t, and CY_RTOS_TIMEOUT
-# is positive. So job.result is never set to TIMEOUT and ethosu_wait returns 0
-# with a stale output tensor. The inference is wrong for that frame — and the
-# task is ALIVE and still switchable, instead of gone until the board is
-# unplugged. A wrong verdict that recovers beats a dead engine that does not.
+# With the bound, a missed completion no longer blocks the inference task for
+# good; the task stays alive and the model can still be switched.
 DEFINES+=ETHOSU_SEMAPHORE_WAIT_INFERENCE=2000ULL
 INCLUDES+=modules/ai_models
 INCLUDES+=modules/page-components/edge_ai

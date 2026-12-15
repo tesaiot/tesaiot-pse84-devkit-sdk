@@ -117,7 +117,7 @@ const sdk_example_t g_sdk_examples[] = {
       "ai_engine_model_count, ai_engine_model, ai_engine_dyn_count, ai_engine_dyn_capacity",
       SDK_GRP_EDGE_AI, example_edge_ai_model_registry, NULL },
     { "cm55/edge_ai/03_parallel_set_run", "Watch several models at once",
-      "start a parallel set, wait out the window fill, then read EACH member's verdict instead of the last one published",
+      "start a set, wait for it to start, then read EACH member's verdict instead of the last one published",
       "ai_engine_start, ai_engine_set_name, ai_engine_set_members, ai_engine_mic_settling, ai_engine_mic_settle_pct, ai_engine_snapshot_model, ai_engine_active, ai_engine_stop, ai_engine_model",
       SDK_GRP_EDGE_AI, example_edge_ai_parallel_set_run, NULL },
     { "cm55/edge_ai/04_set_membership", "Redefine what a set contains",

@@ -1,48 +1,42 @@
 /* sdk-example: core=cm55 variant=both group=edge_ai
  * id:      cm55/edge_ai/03_parallel_set_run
  * title:   Watch several models at once
- * teaches: start a parallel set, wait out the window fill, then read EACH member's verdict instead of the last one published
+ * teaches: start a set, wait for it to start, then read EACH member's verdict instead of the last one published
  * apis:    ai_engine_start, ai_engine_set_name, ai_engine_set_members, ai_engine_mic_settling, ai_engine_mic_settle_pct, ai_engine_snapshot_model, ai_engine_active, ai_engine_stop, ai_engine_model
  * entry:   example_edge_ai_parallel_set_run
  */
 /*
- * A parallel set feeds the same sensor data to several models on every pass and
- * lets each publish its own verdict. You start it exactly like a model -- the
- * set numbers are pseudo-indices that ride in on ai_engine_start() -- and then
- * everything about reading it is different.
+ * A set runs several models together and lets each publish its own verdict.
+ * You start it exactly like a model -- the set numbers are pseudo-indices
+ * that ride in on ai_engine_start() -- and then everything about reading it
+ * is different.
  *
  * THE MISTAKE THIS FILE EXISTS TO PREVENT
  *
  *   ai_engine_snapshot()          the most recent verdict from ANY model
  *   ai_engine_snapshot_model(i)   model i's own last verdict
  *
- * In a set, four models write that one shared slot, so snapshot() is
- * last-writer-wins. A cough detected at 94% is overwritten a millisecond later
- * by three quiet models each publishing "unlabelled 0.99", and a UI polling
- * snapshot() shows silence. The detection was never lost; it was never read.
+ * In a set, snapshot() reports whichever member published last, so a
+ * detection from one member can be hidden by quiet results from the others.
  * Iterate ai_engine_set_members() and call snapshot_model() per member.
  *
- * THE SETTLE WINDOW IS NOT A DELAY YOU CAN SKIP
+ * THE START-UP PERIOD
  *
- * Every member needs a continuous run of samples before it can say anything --
- * a full window, which for the longest audio model is over three seconds. Until
- * then their outputs are computed over a partly empty buffer. The engine
- * withholds verdicts for that period and ai_engine_mic_settling() is true;
- * ai_engine_mic_settle_pct() moves 0..100 so the wait can read as progress
- * rather than as a hang. Show it. Four silent zero bars for four seconds is
- * long enough that people reach for the power switch.
+ * For a few seconds after a set starts, ai_engine_mic_settling() is true and
+ * ai_engine_mic_settle_pct() moves 0..100. Show it as progress; empty result
+ * bars with no explanation look like a hang.
  *
  * WHY 'mic' IS IN THOSE TWO NAMES
  *
- * Sets began as the microphone-only watch and the names outlived that. They now
- * report the settle state of WHATEVER set is active, including sets holding
- * radar and IMU members. A member's own sensor is in its descriptor -- test
- * desc->sensor before doing anything sensor-specific with an entry, because
- * ai_engine_set_members() hands back every member whatever it reads.
+ * Sets began as the microphone-only watch and the names outlived that. They
+ * now report the start-up state of WHATEVER set is active, including sets
+ * holding radar and IMU members. A member's own sensor is in its descriptor
+ * -- test desc->sensor before doing anything sensor-specific with an entry,
+ * because ai_engine_set_members() hands back every member whatever it reads.
  *
- * PORTABILITY: the parallel path is compiled into images that carry microphone
- * models. On a motion-only or radar-only build ai_engine_start(252) returns
- * false, and this example reports that rather than pretending.
+ * PORTABILITY: sets are available in images that carry microphone models.
+ * On a motion-only or radar-only build ai_engine_start(252) returns false,
+ * and this example reports that rather than pretending.
  */
 
 #include <stdbool.h>
@@ -53,7 +47,7 @@
 #include "ai_engine.h"
 
 #define POLL_MS       (1000u)
-#define SETTLE_MAX_MS (12000u)  /* the longest member window, with headroom */
+#define SETTLE_MAX_MS (12000u)  /* start-up wait limit, with headroom      */
 #define MEMBERS_MAX   (8u)      /* the engine's own ceiling on set size     */
 
 static struct {
@@ -107,7 +101,7 @@ static void report_members(void)
         ai_result_t r;
 
         if (!ai_engine_snapshot_model(mi, &r)) {
-            /* Not an error: this member has not completed a window yet. */
+            /* Not an error: this member has not published yet. */
             sdk_example_logf("  [%lu] %s (%s): nothing published yet",
                              (unsigned long)mi, nm,
                              (d != NULL) ? sensor_name(d->sensor) : "?");
@@ -144,19 +138,19 @@ static void tick_cb(lv_timer_t *t)
 
     if (ai_engine_mic_settling()) {
         if (s.elapsed_ms >= SETTLE_MAX_MS) {
-            sdk_example_logf("still filling windows after %lums -- the feed is"
-                             " not reaching the members (see 07_engine_health)",
+            sdk_example_logf("still starting after %lums -- see"
+                             " 07_engine_health",
                              (unsigned long)s.elapsed_ms);
             session_end();
             return;
         }
-        sdk_example_logf("filling windows: %lu%%",
+        sdk_example_logf("starting: %lu%%",
                          (unsigned long)ai_engine_mic_settle_pct());
         return;
     }
 
     if (!s.reported) {
-        sdk_example_logf("settled (%lu%%) -- verdicts are trustworthy from here",
+        sdk_example_logf("started (%lu%%)",
                          (unsigned long)ai_engine_mic_settle_pct());
         report_members();
         s.reported = true;
@@ -190,8 +184,8 @@ int example_edge_ai_parallel_set_run(lv_obj_t *parent)
     sdk_example_logf("starting set %lu '%s'", (unsigned long)s.set_index, name);
 
     if (!ai_engine_start(s.set_index)) {
-        sdk_example_logf("start(%lu) refused. The parallel path is compiled"
-                         " into images carrying microphone models; this one"
+        sdk_example_logf("start(%lu) refused. Sets are available"
+                         " in images carrying microphone models; this one"
                          " does not", (unsigned long)s.set_index);
         return SDK_EX_UNAVAILABLE;
     }
@@ -204,6 +198,6 @@ int example_edge_ai_parallel_set_run(lv_obj_t *parent)
     }
     s.running = true;
 
-    sdk_example_logf("waiting out the window fill before reading anything");
+    sdk_example_logf("waiting for the set to start");
     return SDK_EX_STARTED;
 }

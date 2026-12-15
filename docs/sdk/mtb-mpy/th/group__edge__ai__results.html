@@ -136,7 +136,7 @@ Functions</h2></td></tr>
 <tr class="memitem:ga7f674354b6b0e3edef4d796164697814" id="r_ga7f674354b6b0e3edef4d796164697814"><td class="memItemLeft">const <a class="el" href="structai__model__desc__t.html">ai_model_desc_t</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ga7f674354b6b0e3edef4d796164697814">ai_engine_model</a> (uint32_t index)</td></tr>
 <tr class="memdesc:ga7f674354b6b0e3edef4d796164697814"><td class="mdescLeft">&#160;</td><td class="mdescRight">รายการใน registry คืน NULL หากอยู่นอกช่วง — และคืน NULL สำหรับดัชนีเทียมของ set  <br /></td></tr>
 <tr class="memitem:ga45b49abd7af668c38f435e2a84286608" id="r_ga45b49abd7af668c38f435e2a84286608"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga45b49abd7af668c38f435e2a84286608">ai_engine_mic_settling</a> (void)</td></tr>
-<tr class="memdesc:ga45b49abd7af668c38f435e2a84286608"><td class="mdescLeft">&#160;</td><td class="mdescRight">เป็น true ในช่วงไม่กี่วินาทีหลังจาก set เริ่มทำงาน ขณะที่ข้อมูลนำเข้ากำลังตั้งตัว; ผลตัดสินจะถูกระงับไว้  <br /></td></tr>
+<tr class="memdesc:ga45b49abd7af668c38f435e2a84286608"><td class="mdescLeft">&#160;</td><td class="mdescRight">เป็น true ในช่วงไม่กี่วินาทีหลังจาก set เริ่มทำงาน  <br /></td></tr>
 <tr class="memitem:ga3603f78569954c82d380989caadfcaac" id="r_ga3603f78569954c82d380989caadfcaac"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ga3603f78569954c82d380989caadfcaac">ai_engine_mic_settle_pct</a> (void)</td></tr>
 <tr class="memdesc:ga3603f78569954c82d380989caadfcaac"><td class="mdescLeft">&#160;</td><td class="mdescRight">ความคืบหน้าของการ settle 0..100; มีความหมายเฉพาะภายใน set เท่านั้น (นอกนั้นได้ 100)  <br /></td></tr>
 </table>
@@ -250,9 +250,9 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>เป็น true ในช่วงไม่กี่วินาทีหลังจาก set เริ่มทำงาน ขณะที่ข้อมูลนำเข้ากำลังตั้งตัว; ผลตัดสินจะถูกระงับไว้ </p>
-<p>True for a few seconds after a set starts, while its inputs settle. Verdicts are withheld until it returns false; show it rather than silent zero bars.</p>
-<dl class="section user"><dt>ข้อกำหนดการเรียกใช้</dt><dd>เป็น true ในช่วงไม่กี่วินาทีหลังจาก set เริ่มทำงาน ขณะที่ข้อมูลนำเข้าของ set กำลังตั้งตัว; ผลตัดสินจะถูก<b>ระงับไว้</b>จนกว่าจะคืนค่า false ให้แสดงความคืบหน้าแทนแถบศูนย์ที่เงียบ — และ <b>ต้องให้บรรทัดสถิติอัปเดตต่อไประหว่างการ settle</b> มิฉะนั้นการที่ NPU หยุดนิ่งในช่วงนั้นจะมองไม่เห็น นอก set จะได้ false </dd></dl>
+<p>เป็น true ในช่วงไม่กี่วินาทีหลังจาก set เริ่มทำงาน </p>
+<p>True for a few seconds after a set starts. Show a "starting" state while it is true rather than empty result bars.</p>
+<dl class="section user"><dt>ข้อกำหนดการเรียกใช้</dt><dd>เป็น true ในช่วงไม่กี่วินาทีหลังจาก set เริ่มทำงาน ให้แสดงความคืบหน้าแทนแถบว่าง และ<b>ให้บรรทัดสถิติอัปเดตต่อไป</b>ในช่วงนั้น มิฉะนั้นจะมองไม่เห็นหาก NPU ค้างในช่วงดังกล่าว เป็น false เมื่อไม่ได้อยู่ใน set</dd></dl>
 <dl class="section user"><dt>variant ที่ใช้ได้</dt><dd>mtb-mpy และ mtb-only </dd></dl>
 
 </div>

@@ -130,13 +130,7 @@ void tesaiot_radar_loop_stats(uint32_t *loops, uint32_t *frames, uint32_t *phase
 #if defined(BENTO_HAS_EDGE_AI) && (BENTO_HAS_EDGE_AI == 1)
 /**
  * Fetch the NEXT unread raw int16 128-sample radar chirp for the Edge AI model.
- *
- * Chirps queue through an 8-deep ring so the temporal model receives EVERY
- * chirp in order (a newest-only slot dropped every chirp but the last of each
- * processing burst — 88/s reached the model out of the radar's 200/s, which
- * wrecked the inter-chirp Doppler pattern the net classifies on). Single reader
- * (the CM55 Edge AI engine); lock-free and bounded against the radar-task
- * writer. Call repeatedly until it returns false to drain the backlog.
+ * Call repeatedly until it returns false to drain the backlog.
  *
  * \param[out]    out     buffer of at least 128 int16 samples (raw ADC counts).
  * \param[in,out] cursor  reader position; initialise to UINT32_MAX (or 0) —

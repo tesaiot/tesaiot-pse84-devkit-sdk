@@ -112,7 +112,7 @@ _Static_assert(MODEL_LINK_CMD_UNLOAD != 0x82u && MODEL_LINK_CMD_UNLOAD != 0x83u,
  * translated with model_link_resolve_set() below on both sides of the link, so
  * MicroPython confirms a select against the same number CM55 reports back.
  * ai_engine.h static-asserts against these values. */
-#define MODEL_LINK_SET_ALL              (252u)  /* every registered model at once */
+#define MODEL_LINK_SET_ALL              (252u)  /* every registered model        */
 #define MODEL_LINK_SET_INTRUDER         (253u)
 #define MODEL_LINK_SET_ROOM             (254u)
 #define MODEL_LINK_SET_MIC              (255u)
@@ -257,7 +257,7 @@ typedef struct __attribute__((packed)) {
             uint32_t ml_state;      /* mtb_ml_get_init_state()                */
             uint32_t npu_cycles_lo; /* mtb_ml_npu_cycles, low  32             */
             uint32_t npu_cycles_hi; /* mtb_ml_npu_cycles, high 32             */
-            uint32_t stale_drops;   /* verdicts discarded as timed-out        */
+            uint32_t stale_drops;   /* diagnostic counter, see ai_engine.h    */
             int32_t  last_init_rc;  /* the model's own init() return code     */
             uint32_t unload_done;
             uint32_t unload_refused;
