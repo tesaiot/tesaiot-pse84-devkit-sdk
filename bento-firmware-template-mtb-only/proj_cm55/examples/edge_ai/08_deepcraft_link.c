@@ -1,7 +1,7 @@
 /* sdk-example: core=cm55 variant=both group=edge_ai
  * id:      cm55/edge_ai/08_deepcraft_link
  * title:   Drive a model through the DEEPCRAFT link
- * teaches: go through the model link instead of poking the engine, so the READY/STOPPED events fire and CM33 raises the sensor rate -- and keep the watchdog ticking
+ * teaches: go through the model link instead of poking the engine, so the READY/STOPPED events fire and the sensor rate follows the model -- and keep the watchdog ticking
  * apis:    deepcraft_task_init, deepcraft_task_select, deepcraft_task_request, deepcraft_task_watchdog
  * entry:   example_cm55_deepcraft_link
  */
@@ -14,8 +14,8 @@
  *                             The link emits its usual READY / STOPPED events,
  *                             a MicroPython client subscribed to them sees the
  *                             change, and -- the part that actually matters --
- *                             CM33 raises the accelerometer push to the
- *                             model's training rate.
+ *                             the sensor rate is set to the model's training
+ *                             rate.
  *
  * Skip the link and an IMU model runs at the dashboard's 100 ms cadence
  * instead of the 20 ms it was trained at: every verdict is computed over five
@@ -99,7 +99,7 @@ static void tick_cb(lv_timer_t *t)
 
     if (s.elapsed_ms >= SESSION_MS) {
         sdk_example_logf("stopping through the link so STOPPED reaches every"
-                         " subscriber and CM33 drops back to 100 ms");
+                         " subscriber and the sensor rate drops back to 100 ms");
         session_end();
     }
 }

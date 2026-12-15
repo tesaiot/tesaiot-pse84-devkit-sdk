@@ -137,13 +137,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__tut__x_
 <p>It deliberately returns <span class="tt">true</span> when the manager was never initialised (declared in <span class="tt"><a class="el" href="tesaiot__hsm__api_8h.html">tesaiot_hsm_api.h</a></span>). <span class="tt"><a class="el" href="group__tesaiot__hsm__chip__manager.html#gaa0db906679e118fbc0fbd3b7509db244" title="Take the manager mutex; false when never initialised — the real &quot;is the manager up?...">optiga_manager_lock()</a></span> is the "is the manager up?" test; getting this backwards is the documented cause of several ungated-access defects.</p>
 <h1 class="doxsection"><a class="anchor" id="x4"></a>
 4. Never ai_engine_resume_sensor() right after set_sensor_rate()</h1>
-<p>Both requests are asynchronous, and a resume issued while a rate request is still in flight can cancel it: CM33 then pauses the sensor push instead of changing its rate. <span class="tt">set_sensor_rate()</span> already resumes the push. <span class="tt">resume_sensor</span> has no caller in shipped firmware.</p>
+<p>That can undo the rate change. Calling <span class="tt">set_sensor_rate()</span> also restarts sensor data if it was paused. <span class="tt">resume_sensor</span> has no caller in shipped firmware.</p>
 <h1 class="doxsection"><a class="anchor" id="x5"></a>
 5. Never gate a model fallback on ai_engine_active()</h1>
 <p><span class="tt">active()</span> reports the model that has finished loading, so it lags the request by a whole cold-init. The recorded symptom: select Radar, press Load, and the Motion model runs. Guard on <span class="tt"><a class="el" href="group__edge__ai__lifecycle.html#ga30de7eec48b5b9cd0ccc903192137cbd" title="The REQUESTED model, or -1; the correct guard for a fallback.">ai_engine_requested()</a></span>.</p>
 <h1 class="doxsection"><a class="anchor" id="x6"></a>
 6. ai_engine_snapshot() in a set loses detections</h1>
-<p>It returns the most recent verdict from any model. In a set, a cough detected at 0.94 is followed by three "unlabelled" verdicts from the other members before a reader sees it — the detection is not late, it is gone. Use <span class="tt">snapshot_model()</span> per member.</p>
+<p>Read each member with <span class="tt">ai_engine_snapshot_model()</span>; <span class="tt">ai_engine_snapshot()</span> returns only the latest verdict from any model.</p>
 <h1 class="doxsection"><a class="anchor" id="x7"></a>
 7. Blind ipc_lcd_toggle_panel() inverts state</h1>
 <p>There is no idempotent set form; always guard with <span class="tt"><a class="el" href="group__ipc__core__ipc__lcd.html#ga308b8f5b2a6d504cabd94d3b6c3dfa85" title="False when hidden or not yet created — the guard that makes the toggle safe.">ipc_lcd_is_panel_visible()</a></span> (ipc_core row 2, <span class="tt">page_playground.c:167-188</span>). Console and widgets are mutually exclusive.</p>

@@ -44,10 +44,10 @@ extern "C" {
 #define RADAR_RING_BUFFER_SIZE          0x00004000 /**< 16K samples (32KB) */
 #define RADAR_RING_BUFFER_MASK          0x00003FFF
 #define RADAR_RING_BUFFER_MASK32        0x00001FFF
-/* Must keep up with the sensor's hardware-timed 200 fps free-run: at ~5-6 ms
- * per task cycle a cap of 1 throttled processing (and the Edge AI publish) to
- * the loop rate (~88-170 fps) and let the backlog grow. 4 per cycle absorbs
- * scheduling jitter while bounding worst-case task time (~4 x 350 us). */
+/* Frames drained per task cycle. Enough to keep up with the sensor's
+ * hardware-timed frame rate when the task runs late, while bounding the
+ * worst-case time spent in one cycle (about 4 x 350 us). Raise it only if
+ * the radar task falls behind. */
 #define RADAR_MAX_FRAMES_PER_CYCLE      4
 
 /*******************************************************************************
@@ -130,7 +130,9 @@ void tesaiot_radar_loop_stats(uint32_t *loops, uint32_t *frames, uint32_t *phase
 #if defined(BENTO_HAS_EDGE_AI) && (BENTO_HAS_EDGE_AI == 1)
 /**
  * Fetch the NEXT unread raw int16 128-sample radar chirp for the Edge AI model.
- * Call repeatedly until it returns false to drain the backlog.
+ * Call repeatedly until it returns false to drain the backlog. Call it often,
+ * about every 40 ms or faster; if it is called too rarely, some chirps are
+ * skipped. Use a single reader.
  *
  * \param[out]    out     buffer of at least 128 int16 samples (raw ADC counts).
  * \param[in,out] cursor  reader position; initialise to UINT32_MAX (or 0) —

@@ -137,13 +137,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__tut__x_
 <p>ฟังก์ชันนี้จงใจคืนค่า <span class="tt">true</span> แม้ manager จะยังไม่เคย init เลย (ประกาศไว้ใน <span class="tt"><a class="el" href="tesaiot__hsm__api_8h.html">tesaiot_hsm_api.h</a></span>) ตัวทดสอบว่า "manager ขึ้นแล้วหรือยัง" คือ <span class="tt"><a class="el" href="group__tesaiot__hsm__chip__manager.html#gaa0db906679e118fbc0fbd3b7509db244" title="จับ mutex ของ manager; คืน false เมื่อไม่เคย initialise — เป็นการทดสอบ &quot;manager ขึ้นแล้วหรือยัง&quot; ที่แ...">optiga_manager_lock()</a></span> การเข้าใจ 2 อย่างนี้สลับกัน คือสาเหตุที่บันทึกไว้ของข้อบกพร่องเรื่องการเข้าถึงโดยไม่ผ่าน gate (ด่านกั้น) หลายกรณี</p>
 <h1 class="doxsection"><a class="anchor" id="x4"></a>
 4. ห้ามเรียก ai_engine_resume_sensor() ทันทีหลัง set_sensor_rate()</h1>
-<p>คำขอทั้งสองทำงานแบบอะซิงโครนัส และ resume ที่ออกไปขณะที่คำขอปรับอัตรายังค้างอยู่อาจยกเลิกคำขอนั้น CM33 จะหยุดการส่งข้อมูลเซนเซอร์แทนการปรับอัตรา <span class="tt">set_sensor_rate()</span> กลับมาส่งข้อมูลต่อให้เองอยู่แล้ว ส่วน <span class="tt">resume_sensor</span> ไม่มีผู้เรียกในเฟิร์มแวร์ที่ส่งมอบจริง</p>
+<p>เพราะอาจทำให้การปรับอัตราถูกยกเลิก การเรียก <span class="tt">set_sensor_rate()</span> จะทำให้ข้อมูลเซนเซอร์กลับมาด้วยหากถูกหยุดไว้ ส่วน <span class="tt">resume_sensor</span> ไม่มีผู้เรียกในเฟิร์มแวร์ที่ส่งมอบจริง</p>
 <h1 class="doxsection"><a class="anchor" id="x5"></a>
 5. ห้ามใช้ ai_engine_active() เป็น gate ของ fallback ของโมเดล</h1>
 <p><span class="tt">active()</span> รายงานโมเดลที่โหลดเสร็จแล้ว จึงตามหลังคำขออยู่หนึ่ง cold-init เต็ม ๆ อาการที่บันทึกไว้คือ เลือก Radar แล้วกด Load แต่ได้โมเดล Motion ให้กันด้วย <span class="tt"><a class="el" href="group__edge__ai__lifecycle.html#ga30de7eec48b5b9cd0ccc903192137cbd" title="โมเดลที่ REQUESTED ไว้ หรือ -1; เป็นตัวกันที่ถูกต้องสำหรับ fallback">ai_engine_requested()</a></span> แทน</p>
 <h1 class="doxsection"><a class="anchor" id="x6"></a>
 6. ai_engine_snapshot() ภายใน set ทำให้ผลตรวจจับหาย</h1>
-<p>ฟังก์ชันนี้คืนผลตัดสินล่าสุดจากโมเดลตัวใดก็ได้ ภายใน set การตรวจจับเสียงไอที่ 0.94 จะถูกตามด้วยผล "unlabelled" จากสมาชิกอีกสามตัวก่อนที่ผู้อ่านจะเห็นมัน — การตรวจจับไม่ได้มาช้า แต่หายไปเลย ให้ใช้ <span class="tt">snapshot_model()</span> ทีละสมาชิกแทน</p>
+<p>ให้อ่านผลของสมาชิกแต่ละตัวด้วย <span class="tt">ai_engine_snapshot_model()</span> เพราะ <span class="tt">ai_engine_snapshot()</span> คืนเฉพาะผลตัดสินล่าสุดจากโมเดลตัวใดก็ได้เพียงผลเดียว</p>
 <h1 class="doxsection"><a class="anchor" id="x7"></a>
 7. การเรียก ipc_lcd_toggle_panel() แบบตาบอดทำให้สถานะกลับด้าน</h1>
 <p>ไม่มีรูปแบบ set ที่เป็น idempotent ให้ใช้ ต้องกันด้วย <span class="tt"><a class="el" href="group__ipc__core__ipc__lcd.html#ga308b8f5b2a6d504cabd94d3b6c3dfa85" title="คืน false เมื่อซ่อนอยู่หรือยังไม่ได้สร้าง — เป็นตัวกัน (guard) ที่ทำให้การสลับปลอดภัย">ipc_lcd_is_panel_visible()</a></span> เสมอ (ipc_core แถวที่ 2, <span class="tt">page_playground.c:167-188</span>) คอนโซลกับ widget ใช้ร่วมกันไม่ได้ ต้องเลือกอย่างใดอย่างหนึ่ง</p>

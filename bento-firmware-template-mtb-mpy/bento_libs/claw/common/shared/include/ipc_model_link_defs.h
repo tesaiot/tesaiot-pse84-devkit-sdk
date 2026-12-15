@@ -257,7 +257,7 @@ typedef struct __attribute__((packed)) {
             uint32_t ml_state;      /* mtb_ml_get_init_state()                */
             uint32_t npu_cycles_lo; /* mtb_ml_npu_cycles, low  32             */
             uint32_t npu_cycles_hi; /* mtb_ml_npu_cycles, high 32             */
-            uint32_t stale_drops;   /* diagnostic counter, see ai_engine.h    */
+            uint32_t stale_drops;   /* diag count of unpublished NPU results  */
             int32_t  last_init_rc;  /* the model's own init() return code     */
             uint32_t unload_done;
             uint32_t unload_refused;

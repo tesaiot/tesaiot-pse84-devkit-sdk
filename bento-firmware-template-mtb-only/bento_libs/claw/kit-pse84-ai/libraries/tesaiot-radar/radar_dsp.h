@@ -53,7 +53,7 @@ void radar_dsp_set_threshold_x10(uint32_t threshold_x10);
 
 /**
  * Copy the latest range result. Safe to call from the CM55 IPC service task
- * (same core as the writer; a seq re-check guards against torn reads).
+ * (same core as the writer); the copy is read consistently.
  * Returns false until the first frame has been processed.
  */
 bool radar_dsp_snapshot(ipc_radar_range_t *out);

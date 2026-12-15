@@ -12,7 +12,7 @@
  * FOUR THINGS THAT ARE EASY TO GET WRONG
  *
  *  1. THE RATE IS PART OF THE MODEL. An IMU model here is trained at 50 Hz,
- *     which is a 20 ms push from CM33. The dashboard runs the same sensor at
+ *     which is a 20 ms sensor interval. The dashboard runs the same sensor at
  *     100 ms. Start a model without asking for 20 ms and its window covers
  *     five times the span of time it was trained on: every verdict is computed
  *     over the wrong stretch of history and is confidently wrong. Nothing on
@@ -29,13 +29,11 @@
  *     with the last verdict any model published, including one from a previous
  *     run of this example. Check result.model_index before believing it.
  *
- *  4. ai_engine_resume_sensor() IS NOT THE OPPOSITE OF set_sensor_rate(). Both
- *     are built in ONE shared IPC message buffer inside the engine and the send
- *     is asynchronous -- CM33 reads the buffer after the call returns. Issue a
- *     resume in the same breath as a rate request and the resume's memset wipes
- *     a message still in flight; CM33 then reads a zeroed command and pauses
- *     the sensor push instead. Use it standalone, seconds later, as this file
- *     does at teardown.
+ *  4. ai_engine_resume_sensor() IS NOT THE OPPOSITE OF set_sensor_rate().
+ *     Calling set_sensor_rate() also restarts sensor data if it was paused.
+ *     Do not call ai_engine_resume_sensor() right after it; that can undo the
+ *     rate change. Use resume standalone, seconds later, as this file does at
+ *     teardown.
  *
  * The wait is an lv_timer. run() is called from the GFX task and must return
  * promptly: a busy-wait here would freeze the display AND the busy overlay that
@@ -75,9 +73,9 @@ static void session_end(void)
 {
     ai_engine_stop();
 
-    /* Standalone, and a long way from the op=2 rate request above -- see note
-     * 4 in the header. Only sent if we actually raised the rate; asking CM33
-     * to resume a push we never altered is a message for nothing. */
+    /* Standalone, and a long way from the rate request above -- see note
+     * 4 in the header. Only sent if we actually raised the rate; there is
+     * nothing to restore otherwise. */
     if (s.raised_rate) {
         ai_engine_resume_sensor();
         s.raised_rate = false;
@@ -164,8 +162,8 @@ int example_edge_ai_first_inference(lv_obj_t *parent)
     }
 
     /* Prefer an IMU model, because the sensor-rate step is the lesson and only
-     * an IMU model exercises it. Radar and mic models run pipelines that live
-     * on this core and need no rate request. */
+     * an IMU model exercises it. Radar and mic models need no sensor rate
+     * change. */
     uint32_t idx = 0u;
     for (uint32_t i = 0u; i < count; i++) {
         const ai_model_desc_t *d = ai_engine_model(i);
@@ -195,13 +193,13 @@ int example_edge_ai_first_inference(lv_obj_t *parent)
     if (desc->sensor == AI_SENSOR_IMU) {
         ai_engine_set_sensor_rate(IMU_MODEL_MS);
         s.raised_rate = true;
-        sdk_example_logf("asked CM33 for a %ums IMU push (%u Hz) -- the rate"
+        sdk_example_logf("set the IMU sensor rate to %ums (%u Hz) -- the rate"
                          " this model was trained at",
                          (unsigned)IMU_MODEL_MS,
                          (unsigned)(1000u / IMU_MODEL_MS));
     } else {
-        sdk_example_logf("%s model: its pipeline lives on CM55, so there is no"
-                         " CM33 rate to raise", sensor_name(desc->sensor));
+        sdk_example_logf("%s model: it needs no sensor rate"
+                         " change", sensor_name(desc->sensor));
     }
 
     if (!ai_engine_start(idx)) {

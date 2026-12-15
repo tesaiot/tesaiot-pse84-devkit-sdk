@@ -18,8 +18,9 @@
  *
  * READING THE DELTAS, IN THE ORDER THAT NARROWS IT FASTEST
  *
- *   feeds == 0        Nothing reached the model. The pipeline never started:
- *                     check that the model's sensor is present and running.
+ *   feeds == 0        Nothing reached the model. For an IMU model, no IMU
+ *                     samples are arriving: check that the motion sensor is
+ *                     enabled.
  *   dq_calls == 0     The inference task did not complete a pass. It is not
  *                     running: no model selected, or it is stuck inside one.
  *   dq_ok == 0 with dq_calls climbing
@@ -27,14 +28,14 @@
  *                     starting (normal, briefly) or the NPU has stalled
  *                     -- this is the signature of a stalled NPU, and it is what
  *                     to key an alarm on.
- *   stale_drops rising
- *                     A diagnostic count of verdicts the engine did not
- *                     publish. Cumulative for the BOOT and survives a model
- *                     switch. Not proof on its own that the NPU misbehaved.
+ *   stale_drops
+ *                     Diagnostic count of NPU results the engine did not
+ *                     publish. A flat value alone does not prove the NPU is
+ *                     healthy; use dq_ok against dq_calls to detect a stall.
  *   npu_cycles flat
- *                     Coarse only: neither a rising nor a flat count proves
- *                     anything about one inference. Corroborate with dq_ok
- *                     before blaming silicon.
+ *                     Only a rough sign that the NPU is in use: neither a
+ *                     rising nor a flat count proves anything about one
+ *                     inference. Corroborate with dq_ok before blaming silicon.
  *
  * THE STACK PAIR IS NOT A DELTA
  *
@@ -132,8 +133,8 @@ static void second_sample_cb(lv_timer_t *t)
         /* One verdict, narrowest cause first. */
         if (d_feeds == 0u) {
             sdk_example_logf("VERDICT: nothing is reaching the model. For an"
-                             " IMU model CM33 is not pushing -- the rate"
-                             " request never landed, or the sensor is absent");
+                             " IMU model, no IMU samples are arriving -- check"
+                             " that the motion sensor is enabled");
         } else if (d_calls == 0u) {
             sdk_example_logf("VERDICT: samples arrive but no inference pass"
                              " completes. The inference task is not running or"
@@ -149,8 +150,8 @@ static void second_sample_cb(lv_timer_t *t)
         }
 
         if (d_stale > 0u) {
-            sdk_example_logf("note: stale_drops +%lu. Diagnostic only,"
-                             " not proof the NPU misbehaved",
+            sdk_example_logf("note: stale_drops +%lu. Diagnostic only;"
+                             " use dq_ok against dq_calls to detect a stall",
                              (unsigned long)d_stale);
         }
         if ((d_npu == 0u) && (d_ok > 0u)) {

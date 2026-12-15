@@ -59,10 +59,10 @@
  *     its index stay valid, and dyn_count() does not go back down. Capacity is
  *     a per-BOOT budget.
  *
- * RATE. This file activates through the engine, so the CM33 IMU push stays at
+ * RATE. This file activates through the engine, so the sensor rate stays at
  * its dashboard cadence -- the window below is sized in FRAMES and covers more
  * wall-clock time at 10 Hz than at 50 Hz. 08_deepcraft_link is the route that
- * raises the push rate to what a model was trained at.
+ * sets the sensor rate to what a model was trained at.
  */
 
 #include <stdbool.h>
@@ -214,7 +214,7 @@ static const ai_model_desc_t k_shake_desc = {
     .class_labels = { "still", "shake" },   /* [0] is the negative class */
     .flash_bytes  = 0u,                     /* no weights: it is arithmetic */
     .period_ms    = 800u,                   /* SHAKE_HOP frames at the 100 ms
-                                             * dashboard push; four times
+                                             * dashboard rate; four times
                                              * faster through the model link */
     .init         = shake_init,
     .enqueue      = shake_enqueue,

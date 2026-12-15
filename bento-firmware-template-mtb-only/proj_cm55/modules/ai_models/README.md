@@ -181,10 +181,11 @@ MicroPython the same surface is `edge_ai.*` — see the IDE's API reference.
 
 ## If a model does not respond
 
-`ai_engine_stale_drops()` is a diagnostic count of verdicts the engine did
-not publish.
-`ai_engine_dq_calls()` and `ai_engine_dq_ok()` give the attempt and success
-counts, and `ai_engine_npu_cycles()` the last measured NPU cost. A model whose
+`ai_engine_stale_drops()` is a diagnostic count of NPU results the engine
+did not publish. A flat value alone does not prove the NPU is healthy; use
+dq_ok against dq_calls to detect a stall: `ai_engine_dq_ok()` frozen while
+`ai_engine_dq_calls()` climbs. `ai_engine_npu_cycles()` is only a rough sign
+that the NPU is in use. A model whose
 sensor has stopped producing data reports no result.
 
 ## Filling a model slot

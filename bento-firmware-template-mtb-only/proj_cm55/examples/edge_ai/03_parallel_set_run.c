@@ -172,7 +172,7 @@ int example_edge_ai_parallel_set_run(lv_obj_t *parent)
     }
 
     memset(&s, 0, sizeof(s));
-    s.set_index = (uint32_t)AI_PARALLEL_ALL;   /* the widest watch: every row */
+    s.set_index = (uint32_t)AI_PARALLEL_ALL;   /* every registered model      */
 
     /* NULL is how you tell a set index from a model index: the four sets are
      * 252..255 and nothing else answers with a name. */

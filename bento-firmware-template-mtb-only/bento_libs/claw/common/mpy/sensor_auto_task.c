@@ -146,9 +146,9 @@ static volatile uint32_t s_interval_ms = 100;    /* Default 10Hz */
 /* Below this interval the loop enters IMU-fast mode: only the accelerometer is
  * read, because the magnetometer, CapSense, potentiometer and environmental
  * sensors each cost milliseconds of I2C and would stretch the loop far past the
- * requested period. The CM55 Edge AI engine asks for 20 ms (50 Hz) because its
- * motion model was trained at that rate; at 10 Hz the same gesture arrives
- * five times too slow and the model, correctly, sees nothing it recognises. */
+ * requested period. A 20 ms interval (50 Hz) suits a motion model; while it is
+ * in force the environment values on screen stop updating, until the interval
+ * goes back above this threshold. */
 #define SENSOR_AUTO_FAST_THRESHOLD_MS  (50u)
 static volatile uint32_t s_enabled_mask = SENSOR_AUTO_ALL;
 static volatile uint32_t s_push_count = 0;
@@ -305,9 +305,9 @@ static void sensor_auto_ctrl_callback(uint32_t *msg_data)
         return;
     }
 
-    /* op == 2: set the push interval, data[1..2] = interval in ms (LE).
-     * Used by the CM55 Edge AI engine, whose models are trained at a fixed
-     * sample rate (e.g. 50 Hz) that the 10 Hz dashboard default cannot feed.
+    /* Set the sensor interval: data[1..2] = interval in ms (LE).
+     * Callers ask for the rate their consumer needs, for example 20 ms
+     * (50 Hz) for a motion model or 100 ms (10 Hz) for the dashboard.
      * sensor_auto_set_rate clamps to the safe 20..5000 ms range; anything
      * below SENSOR_AUTO_FAST_THRESHOLD_MS also switches the loop to reading
      * the accelerometer alone so the period is actually achievable. */
@@ -317,12 +317,12 @@ static void sensor_auto_ctrl_callback(uint32_t *msg_data)
         if (ms != 0U) {
             sensor_auto_set_rate(ms);
         }
-        /* Setting the model sample rate also means "I want the push task
-         * running" -- the Edge AI engine is the only sender of op=2, and if a
-         * prior MicroPython/Playground session left the task suspended, the rate
-         * alone would never restart it. Resume here so the model start needs
-         * only ONE message (no second op=1 that would collide on the shared IPC
-         * buffer and drop the rate). ISR-safe. */
+        /* Setting the interval also resumes the task if it was paused or
+         * suspended by an earlier session, so a caller that changes the
+         * rate gets sensor data back without a second request. Do not
+         * follow it with a separate resume request; that can undo the rate
+         * change.
+         * ISR-safe. */
         s_paused = false;
         if (s_auto_task_handle != NULL && !s_running) {
             (void)xTaskResumeFromISR(s_auto_task_handle);

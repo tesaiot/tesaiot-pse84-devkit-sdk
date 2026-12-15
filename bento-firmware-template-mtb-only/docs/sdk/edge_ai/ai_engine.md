@@ -104,7 +104,7 @@ Settle progress, 0..100, for a caller that wants to show it moving.
 bool ai_engine_mic_settling(void);
 ```
 
-The one number a summary row shows for a model: the strongest POSITIVE class, 0..100, with its index written to *which when that is not NULL. Index 0 is the negative class by registry contract (see class_labels above), so it is excluded. Lives here, beside the contract it depends on, because both the Edge AI page and the MicroPython model link need exactly this rule and two copies of it would drift the first time the contract changed. */ static inline int ai_result_top_positive(const ai_result_t *r, uint8_t *which) { if (which != NULL) { *which = 1u; } if ((r == NULL) || (r->class_count < 2u)) { return 0; } float   best = r->scores[1]; uint8_t arg  = 1u; /* Bounded by class_count, not the array size: only the first class_count scores are valid and the slots above are never set. */ for (uint8_t c = 2u; (c < r->class_count) && (c < AI_MAX_CLASSES); c++) { if (r->scores[c] > best) { best = r->scores[c]; arg = c; } } if (which != NULL) { *which = arg; } int pct = (int)(best * 100.0f + 0.5f); if (pct < 0)   { pct = 0; } if (pct > 100) { pct = 100; } return pct; } /** True for a few seconds after a set starts. Show a "starting" state while it is true rather than empty result bars.
+True for a few seconds after a set starts. No verdicts are published while this returns true; show a "starting" state rather than empty result bars.
 
 ### `ai_engine_model`
 
@@ -128,7 +128,7 @@ _No description in the header._
 uint64_t ai_engine_npu_cycles(void);
 ```
 
-NPU cycles accumulated so far. A coarse activity reading only; it does not prove that any particular inference completed.
+NPU cycles accumulated so far. A rough sign that the NPU is in use; it does not prove that any particular inference completed.
 
 ### `ai_engine_register`
 
@@ -200,7 +200,7 @@ Human name for a set, or NULL if that index is not one.
 void ai_engine_set_sensor_rate(uint32_t interval_ms);
 ```
 
-Set the accelerometer feed interval (20 = 50 Hz model rate, 100 = 10 Hz dashboard). Callable from any CM55 task. Call it on its own: an ai_engine_resume_sensor() issued right after it can cancel it.
+Set the accelerometer feed interval (20 = 50 Hz model rate, 100 = 10 Hz dashboard). Callable from any CM55 task. Calling it also restarts sensor data if it was paused. Do not call ai_engine_resume_sensor() right after it; that can undo the rate change.
 
 ### `ai_engine_snapshot`
 
@@ -216,7 +216,7 @@ Copy the latest result. Returns false if nothing has been published yet.
 bool ai_engine_snapshot_model(uint32_t index, ai_result_t *out);
 ```
 
-One model's last verdict. Use this, not ai_engine_snapshot(), whenever several models may be publishing: that one reports whoever wrote most recently, so three quiet models can bury a detection before it is read. False if that model has never published.
+One model's last verdict. Use this, not ai_engine_snapshot(), whenever several models may be publishing: ai_engine_snapshot() returns only the latest verdict from any model, so read each member with this call. False if that model has never published.
 
 ### `ai_engine_stack_free_words`
 
@@ -240,7 +240,7 @@ Stack the inference task actually got, in words; 0 if it was never created. Repo
 uint32_t ai_engine_stale_drops(void);
 ```
 
-Diagnostic counter: verdicts the engine did not publish. Cumulative for the boot. To check for a stall, compare ai_engine_dq_ok() with ai_engine_dq_calls() (see examples/edge_ai/07_engine_health.c).
+Diagnostic count of NPU results the engine did not publish. A flat value alone does not prove the NPU is healthy; use dq_ok against dq_calls to detect a stall.
 
 ### `ai_engine_start`
 
@@ -288,9 +288,9 @@ _No description in the header._
 
 ```c
 typedef enum {
-    AI_SENSOR_IMU = 0,      /**< accelerometer + gyroscope (BMI270) */
-    AI_SENSOR_RADAR,        /**< radar (BGT60TR13C)       */
-    AI_SENSOR_MIC,          /**< PDM microphone                           */} ai_sensor_t;
+    AI_SENSOR_IMU = 0,      /**< accelerometer + gyroscope (BMI270)               */
+    AI_SENSOR_RADAR,        /**< radar (BGT60TR13C)                               */
+    AI_SENSOR_MIC,          /**< PDM microphone                                   */} ai_sensor_t;
 ```
 
 ## Structs

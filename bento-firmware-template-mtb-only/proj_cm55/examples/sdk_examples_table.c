@@ -93,7 +93,7 @@ const sdk_example_t g_sdk_examples[] = {
       "ipc_sensorhub_feed_bmi270, ipc_sensorhub_feed_bmm350, ipc_sensorhub_feed_capsense, ipc_sensorhub_feed_pot, ipc_sensorhub_snapshot",
       SDK_GRP_SENSORS, example_ipc_core_sensor_feed, NULL },
     { "cm55/sensors/02_radar_presence", "Read range and presence from the BGT60TR13C radar",
-      "the range snapshot is a seqlock and bin 0 is dead; the threshold call has a magic zero that re-learns the room; and the two stats calls that tell a stalled sensor from a stalled task",
+      "the range snapshot is read consistently and bin 0 is dead; the threshold call has a magic zero that re-learns the room; and the two stats calls that tell a stalled sensor from a stalled task",
       "radar_dsp_snapshot, radar_dsp_set_threshold_x10, radar_dsp_process, tesaiot_radar_task, tesaiot_radar_loop_stats, tesaiot_radar_recover_stats",
       SDK_GRP_SENSORS, example_cm55_radar_presence, NULL },
     { "cm55/io/01_rgb_matrix", "Draw on the DFR0522 16x8 RGB matrix",
@@ -137,7 +137,7 @@ const sdk_example_t g_sdk_examples[] = {
       "ai_engine_active, ai_engine_feeds, ai_engine_dq_calls, ai_engine_dq_ok, ai_engine_stale_drops, ai_engine_npu_cycles, ai_engine_stack_words, ai_engine_stack_free_words",
       SDK_GRP_EDGE_AI, example_edge_ai_engine_health, NULL },
     { "cm55/edge_ai/08_deepcraft_link", "Drive a model through the DEEPCRAFT link",
-      "go through the model link instead of poking the engine, so the READY/STOPPED events fire and CM33 raises the sensor rate -- and keep the watchdog ticking",
+      "go through the model link instead of poking the engine, so the READY/STOPPED events fire and the sensor rate follows the model -- and keep the watchdog ticking",
       "deepcraft_task_init, deepcraft_task_select, deepcraft_task_request, deepcraft_task_watchdog",
       SDK_GRP_EDGE_AI, example_cm55_deepcraft_link, NULL },
 #if BENTO_HAS_EDGE_AI

@@ -1,7 +1,7 @@
 /* sdk-example: core=cm55 variant=both group=sensors
  * id:      cm55/sensors/02_radar_presence
  * title:   Read range and presence from the BGT60TR13C radar
- * teaches: the range snapshot is a seqlock and bin 0 is dead; the threshold call has a magic zero that re-learns the room; and the two stats calls that tell a stalled sensor from a stalled task
+ * teaches: the range snapshot is read consistently and bin 0 is dead; the threshold call has a magic zero that re-learns the room; and the two stats calls that tell a stalled sensor from a stalled task
  * apis:    radar_dsp_snapshot, radar_dsp_set_threshold_x10, radar_dsp_process, tesaiot_radar_task, tesaiot_radar_loop_stats, tesaiot_radar_recover_stats
  * entry:   example_cm55_radar_presence
  */
@@ -36,10 +36,10 @@
  * named below in an unreachable branch so its signature and its one correct
  * call site are documented where a reader will look for them.
  *
- * THE SNAPSHOT IS A SEQLOCK
- * -------------------------
- * radar_dsp_snapshot() retries on a torn or odd sequence and is safe from any
- * CM55 task (radar_dsp.h:53-57). It returns FALSE until the first frame has
+ * THE SNAPSHOT IS READ CONSISTENTLY
+ * ----------------------------------
+ * radar_dsp_snapshot() returns a consistent copy and is safe from any CM55
+ * task (radar_dsp.h:53-57). It returns FALSE until the first frame has
  * been processed — that is "not yet", not "no target". "No target" is
  * out.target == 0 with initialized == 1.
  *
@@ -220,8 +220,8 @@ int example_cm55_radar_presence(lv_obj_t *parent)
          *
          * radar_dsp_process() is likewise the radar task's alone — the header
          * says "radar task context only, not ISR-safe, not multi-core-safe"
-         * (radar_dsp.h:46-47). Calling it from here races the writer that
-         * radar_dsp_snapshot()'s seqlock is protecting you FROM. */
+         * (radar_dsp.h:46-47). Calling it from here races the radar task,
+         * which is the only writer of the snapshot. */
         tesaiot_radar_task(NULL);
         static int16_t chirp[RADAR_DSP_N];
         radar_dsp_process(chirp, RADAR_DSP_N);

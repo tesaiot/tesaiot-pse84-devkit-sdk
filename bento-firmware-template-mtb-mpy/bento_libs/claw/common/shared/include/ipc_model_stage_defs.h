@@ -140,14 +140,14 @@
  *
  * Every field here is something a downloaded .tflite cannot tell us:
  *
- *  - arena_bytes. NOT derivable from the file. Measured on this hardware
- *    2026-08-10: the Motion model's own OfflineMemoryAllocation extent is
- *    18,192 bytes and initialising with it FAILS (rc -2); the true floor is
- *    between 18,192 and 19,336. A loader that reads the plan and trusts it is
- *    wrong every time. Declare it -- or leave it 0 and CM55 will walk a ladder
- *    of sizes until one takes. Probing is safe because an undersized arena was
- *    measured to fail cleanly: error returned, engine idle, REPL alive, no
- *    fault. This is the one required field a human can safely forget.
+ *  - arena_bytes. NOT derivable from the file: the model's own memory plan
+ *    can be too small to initialise with (measured on this hardware on
+ *    2026-08-10 for the Motion model), so a loader cannot read it from the
+ *    plan. Declare it, or leave it 0 to let CM55 choose the size. A declared
+ *    value that is too small makes the load fail with an error code, and the
+ *    engine stays idle and usable; declare a larger value and load again.
+ *    Leaving it 0 is the simple choice. This is the one required field a
+ *    human can safely forget.
  *  - the window geometry. A .tflite describes a tensor, not how a sensor
  *    stream becomes one. Motion's is frame 24 B, depth 100, stride 10.
  *  - class labels, which live in the generated C, not the model.
@@ -164,7 +164,7 @@ typedef struct {
     uint32_t model_offset;          /* flatbuffer start, from this struct    */
     uint32_t model_bytes;           /* flatbuffer length                     */
     uint32_t model_crc32;           /* over the flatbuffer bytes             */
-    uint32_t arena_bytes;           /* tensor arena, or 0 to let CM55 probe  */
+    uint32_t arena_bytes;           /* tensor arena, or 0 to let CM55 choose */
     uint32_t frame_bytes;           /* one input frame, e.g. 6 floats = 24   */
     uint32_t window_depth;          /* frames per inference, e.g. 100        */
     uint32_t window_stride;         /* frames advanced per inference, e.g 10 */

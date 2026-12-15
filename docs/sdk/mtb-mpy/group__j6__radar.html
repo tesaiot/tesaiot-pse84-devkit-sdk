@@ -142,7 +142,7 @@ The real firmware sequence</h1>
 <li>Anything else must be in <b>0.1 .. 60.0</b> dB above the baseline, or it raises <span class="tt">ValueError("threshold 0.1..60.0 dB (0=recal)")</span>. The value is sent as tenths of a dB.</li>
 </ul>
 <p>There is no way to read the current threshold back.</p>
-<p><b>Edge AI drains the same chirps.</b> Under <span class="tt">BENTO_HAS_EDGE_AI=1</span>, <span class="tt">radar_ai_frame_next()</span> (<span class="tt">radar_task.h:147</span>) hands the model every 128-sample chirp in order through an 8-deep ring. The header records why the ring exists: a newest-only slot dropped every chirp but the last of each processing burst, so 88/s of the radar's 200/s reached the model and wrecked the inter-chirp Doppler pattern the network classifies on. It is a single-reader API — the CM55 <span class="tt">ai_engine</span> feed — and you should not add a second reader.</p>
+<p><b>Edge AI reads the same chirps.</b> Under <span class="tt">BENTO_HAS_EDGE_AI=1</span>, <span class="tt">radar_ai_frame_next()</span> (<span class="tt">radar_task.h:142</span>) hands the model each chirp in order; keep one reader. That reader is the CM55 <span class="tt">ai_engine</span> feed. Call it often, about every 40 ms or faster; if it is called too rarely, some chirps are skipped.</p>
 <h1 class="doxsection"><a class="anchor" id="j6_steps"></a>
 Step by step</h1>
 <h2 class="doxsection"><a class="anchor" id="j6_step1"></a>
@@ -221,7 +221,7 @@ Traps</h1>
 <dd>
 <b><span class="tt">radar_range()</span> and <span class="tt">radar_config()</span> share one shared-memory buffer pair</b> (<span class="tt">modsensors.c:364-367</span>). They are called from the MicroPython task only. Do not add a third caller on another task. </dd>
 <dd>
-<b>Do not add a second reader to <span class="tt">radar_ai_frame_next()</span>.</b> It is lock-free on the strength of being single-reader (<span class="tt">radar_task.h:139-142</span>); a second cursor corrupts the first. </dd>
+<b><span class="tt">radar_ai_frame_next()</span>: use a single reader; do not add a second.</b> </dd>
 <dd>
 <b>The three radar calls exist only when <span class="tt">BSP_HAS_RADAR=1</span>.</b> They are inside <span class="tt">#if BSP_HAS_RADAR</span> in the registration table (<span class="tt">modsensors.c:1359-1363</span>); on a board without it, <span class="tt">sensors.radar</span> is an <span class="tt">AttributeError</span>, not an <span class="tt">OSError</span>. </dd></dl>
 <h1 class="doxsection"><a class="anchor" id="j6_variant"></a>

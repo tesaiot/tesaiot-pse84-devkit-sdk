@@ -492,14 +492,8 @@ DEFINES+=CY_ML_MODEL_MEM=.ml_weights
 else
 DEFINES+=CY_ML_MODEL_MEM=.cy_socmem_data
 endif
-# Tensor arena placement. Normally the tensor arenas stay in .cy_socmem_data
-# below the wall. But the 6-model combo also links
-# three ready-model eval .a's (cough + alarm + siren), whose ~37 KB of FFT/cbuffer
-# .text below the wall raises the .cy_socmem_data LOAD address until its ~125 KB
-# (USB config + those arenas) crosses the .fw_identity wall at 0x60900000
-# ("section .fw_identity LMA overlaps .cy_socmem_data"). Move the arenas up into
-# .ml_weights for the combo — same above-wall mechanism the weights use — which
-# frees ~90 KB below the wall. Single-model and the 4-model combo fit as before.
+# Tensor arena memory placement: the 6-model combo uses .ml_weights so the
+# image fits the memory layout; every other image uses .cy_socmem_data.
 ifeq ($(EDGE_AI_MODEL),combo)
 DEFINES+=CY_ML_ARENA_MEM=.ml_weights
 else
@@ -513,21 +507,7 @@ DEFINES+=BENTO_HAS_EDGE_AI=1
 DEFINES+=$(foreach m,$(AI_MODELS),EDGE_AI_MODEL_$(m))
 COMPONENTS+=U55 ML_TFLM
 
-# --- Bound the Ethos-U55 completion wait --------------------------------------
-# ethosu_wait() blocks on the NPU completion interrupt with
-# ETHOSU_SEMAPHORE_WAIT_INFERENCE, which ethosu_driver.h:45-47 defaults to
-# ETHOSU_SEMAPHORE_WAIT_FOREVER (UINT64_MAX). ml-middleware maps that onto
-# cy_rtos_get_semaphore(sem, 0xFFFFFFFF) == portMAX_DELAY, so one missed NPU
-# completion blocks the inference task for good: CM55 keeps drawing, inference
-# never resumes, and machine.reset() cannot help because it resets CM33 only.
-# That is the "power cycle to get Edge AI back" symptom.
-#
-# ethosu_driver.c is compiled inside this project (COMPONENTS+=U55 above, object
-# under build/.../third_party/COMPONENT_U55/), and the macro is #ifndef-guarded,
-# so a project define reaches it.
-#
-# With the bound, a missed completion no longer blocks the inference task for
-# good; the task stays alive and the model can still be switched.
+# Ethos-U driver setting.
 DEFINES+=ETHOSU_SEMAPHORE_WAIT_INFERENCE=2000ULL
 INCLUDES+=modules/ai_models
 INCLUDES+=modules/page-components/edge_ai

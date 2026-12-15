@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__j6__rad
 <li>ค่าอื่นใดต้องอยู่ในช่วง <b>0.1 .. 60.0</b> dB เหนือค่าฐาน มิฉะนั้นจะโยน <span class="tt">ValueError("threshold 0.1..60.0 dB (0=recal)")</span> ค่าที่ส่งไปอยู่ในหน่วยหนึ่งในสิบของ dB</li>
 </ul>
 <p>ไม่มีวิธีอ่านค่าเกณฑ์ปัจจุบันกลับมา</p>
-<p><b>Edge AI ระบายชุด chirp ชุดเดียวกัน</b> ภายใต้ <span class="tt">BENTO_HAS_EDGE_AI=1</span> ฟังก์ชัน <span class="tt">radar_ai_frame_next()</span> (<span class="tt">radar_task.h:147</span>) ส่ง chirp ขนาด 128 ตัวอย่างทุกชุดให้โมเดลตามลำดับ ผ่าน ring ลึก 8 ช่อง ไฟล์ header บันทึกไว้ว่าเหตุใดจึงต้องมี ring นี้: ช่องเก็บแบบเก็บเฉพาะชุดล่าสุดทิ้ง chirp ทุกชุดยกเว้นชุดสุดท้ายของแต่ละรอบการประมวลผลทำให้ chirp เพียง 88 ชุดต่อวินาทีจาก 200 ชุดต่อวินาทีของเรดาร์ไปถึงโมเดล และทำลายรูปแบบดอปเพลอร์ระหว่าง chirp ที่เครือข่ายใช้จำแนก มันเป็น API แบบผู้อ่านรายเดียว — คือการป้อนข้อมูลให้ <span class="tt">ai_engine</span> บน CM55 — และไม่ควรเพิ่มผู้อ่านรายที่สอง</p>
+<p><b>Edge AI อ่าน chirp ชุดเดียวกัน</b> ภายใต้ <span class="tt">BENTO_HAS_EDGE_AI=1</span> ฟังก์ชัน <span class="tt">radar_ai_frame_next()</span> (<span class="tt">radar_task.h:142</span>) ส่ง chirp ให้โมเดลทีละชุดตามลำดับ ให้มีผู้อ่านเพียงรายเดียว ผู้อ่านรายนั้นคือส่วนป้อนข้อมูลของ <span class="tt">ai_engine</span> บน CM55 ควรเรียกบ่อย ๆ ประมาณทุก 40 มิลลิวินาทีหรือถี่กว่านั้น หากเรียกห่างเกินไป chirp บางชุดจะถูกข้ามไป</p>
 <h1 class="doxsection"><a class="anchor" id="j6_steps"></a>
 ทีละขั้น</h1>
 <h2 class="doxsection"><a class="anchor" id="j6_step1"></a>
@@ -221,7 +221,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__j6__rad
 <dd>
 <b><span class="tt">radar_range()</span> และ <span class="tt">radar_config()</span> ใช้คู่บัฟเฟอร์ในหน่วยความจำร่วมชุดเดียวกัน</b> (<span class="tt">modsensors.c:364-367</span>) ทั้งสองถูกเรียกจาก MicroPython task เท่านั้น ห้ามเพิ่มผู้เรียกรายที่สามบน task อื่น </dd>
 <dd>
-<b>ห้ามเพิ่มผู้อ่านรายที่สองให้ <span class="tt">radar_ai_frame_next()</span></b> มันไม่ใช้ lock ได้ก็เพราะมีผู้อ่านรายเดียว (<span class="tt">radar_task.h:139-142</span>) เคอร์เซอร์ตัวที่สองจะทำให้ตัวแรกเสียหาย </dd>
+<b><span class="tt">radar_ai_frame_next()</span>: ให้มีผู้อ่านเพียงรายเดียว และห้ามเพิ่มผู้อ่านรายที่สอง</b> </dd>
 <dd>
 <b>การเรียกเรดาร์ทั้ง 3 ตัวมีอยู่เฉพาะเมื่อ <span class="tt">BSP_HAS_RADAR=1</span></b> ทั้งสามอยู่ภายใน <span class="tt">#if BSP_HAS_RADAR</span> ในตารางลงทะเบียน (<span class="tt">modsensors.c:1359-1363</span>) บนบอร์ดที่ไม่มี flag นี้ <span class="tt">sensors.radar</span> จะเป็น <span class="tt">AttributeError</span> ไม่ใช่ <span class="tt">OSError</span> </dd></dl>
 <h1 class="doxsection"><a class="anchor" id="j6_variant"></a>

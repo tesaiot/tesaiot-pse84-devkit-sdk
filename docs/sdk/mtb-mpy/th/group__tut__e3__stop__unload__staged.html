@@ -193,20 +193,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__tut__e3
 </div><!-- fragment --><p><b>สิ่งที่ควรสังเกต</b> การอ่านกลับด้วย <span class="tt">Q_SET</span> แสดงสมาชิกครบทั้ง 2 ตัว การเรียก <span class="tt">set_define()</span> ด้วยดัชนีใน registry ของแถวใหม่คือวิธีที่รองรับในการนำโมเดลที่อัปโหลดเข้ามาไปไว้ใน set อย่าพึ่งการตั้งชื่อให้ซ้ำกับสมาชิกที่คอมไพล์มา</p>
 <h1 class="doxsection"><a class="anchor" id="e3_traps"></a>
 กับดัก</h1>
-<dl class="section warning"><dt>Warning</dt><dd><b>ห้ามเรียก <span class="tt"><a class="el" href="group__edge__ai__sensor__rate.html#gac870cf2df64d47104b93e47bae8d884d" title="resume จังหวะค่าเริ่มต้นแบบยืนเดี่ยว; ห้ามเรียกติดกันกับการตั้งอัตรา">ai_engine_resume_sensor()</a></span> ทันทีหลัง <span class="tt"><a class="el" href="group__edge__ai__sensor__rate.html#ga15efbf77c476548788060a4bf2216cdb" title="ตั้งช่วงเวลาการป้อนข้อมูลของเซนเซอร์วัดความเร่ง; ให้เรียกเดี่ยว ๆ และมีเจ้าของรายเดียว">ai_engine_set_sensor_rate()</a></span></b> คำขอทั้งสองทำงานแบบไม่ประสานเวลา และ resume ที่ออกไปขณะที่คำขอปรับอัตรายังค้างอยู่อาจยกเลิกคำขอนั้น CM33 จะหยุดการส่งข้อมูลเซนเซอร์แทนการปรับอัตรา ทั้งนี้ <span class="tt">set_sensor_rate()</span> กลับมาส่งข้อมูลเซนเซอร์ต่อให้เองอยู่แล้ว <span class="tt">resume_sensor</span> <b>ไม่มีผู้เรียกที่ใดเลย</b> ในเฟิร์มแวร์ที่ส่งมอบ ตัวอย่างที่เขียนขึ้นเองจึงเป็นการส่งแบบยืนเดี่ยว โดยมี anti-pattern กำกับไว้ในกรอบ: </dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd><b>ห้ามเรียก <span class="tt"><a class="el" href="group__edge__ai__sensor__rate.html#gac870cf2df64d47104b93e47bae8d884d" title="resume จังหวะค่าเริ่มต้นแบบยืนเดี่ยว; ห้ามเรียกติดกันกับการตั้งอัตรา">ai_engine_resume_sensor()</a></span> ทันทีหลัง <span class="tt"><a class="el" href="group__edge__ai__sensor__rate.html#ga15efbf77c476548788060a4bf2216cdb" title="ตั้งช่วงเวลาการป้อนข้อมูลของเซนเซอร์วัดความเร่ง; ให้เรียกเดี่ยว ๆ และมีเจ้าของรายเดียว">ai_engine_set_sensor_rate()</a></span></b> เพราะอาจทำให้การปรับอัตราถูกยกเลิก การเรียก <span class="tt">set_sensor_rate()</span> จะทำให้ข้อมูลเซนเซอร์กลับมาด้วยหากถูกหยุดไว้ <span class="tt">resume_sensor</span> <b>ไม่มีผู้เรียกที่ใดเลย</b> ในเฟิร์มแวร์ที่ส่งมอบ ตัวอย่างที่เขียนขึ้นเองจึงเป็นการส่งแบบยืนเดี่ยว โดยมี anti-pattern กำกับไว้ในกรอบ: </dd></dl>
 <div class="fragment"><div class="line"><a class="code hl_function" href="wifi__saved_8h.html#ab898071398b359603a35c202e9c65f3b">__attribute__</a>((used))</div>
 <div class="line"><span class="keyword">static</span> <span class="keywordtype">void</span> bento_ex_ai_engine_resume_sensor(<span class="keywordtype">void</span>)</div>
 <div class="line">{</div>
-<div class="line">    <span class="comment">/* WRONG — the two requests can cancel each other (see the box):</span></div>
+<div class="line">    <span class="comment">/* WRONG: the second call can undo the rate change (see the box):</span></div>
 <div class="line"><span class="comment">     *</span></div>
-<div class="line"><span class="comment">     *   ai_engine_set_sensor_rate(100u);   // rate request, in flight...</span></div>
-<div class="line"><span class="comment">     *   ai_engine_resume_sensor();         // ...can cancel it -&gt; PAUSE</span></div>
+<div class="line"><span class="comment">     *   ai_engine_set_sensor_rate(100u);   // rate change...</span></div>
+<div class="line"><span class="comment">     *   ai_engine_resume_sensor();         // ...can be undone here</span></div>
 <div class="line"><span class="comment">     *</span></div>
-<div class="line"><span class="comment">     * RIGHT — set_sensor_rate alone already resumes the sensor push:</span></div>
+<div class="line"><span class="comment">     * RIGHT: set_sensor_rate alone; it also restarts sensor data if it was paused:</span></div>
 <div class="line"><span class="comment">     *</span></div>
 <div class="line"><span class="comment">     *   ai_engine_set_sensor_rate(100u);   // walk down to dashboard rate</span></div>
 <div class="line"><span class="comment">     *</span></div>
-<div class="line"><span class="comment">     * RIGHT — resume on its own, with no rate change in flight</span></div>
+<div class="line"><span class="comment">     * RIGHT: resume on its own, with no rate change just made</span></div>
 <div class="line"><span class="comment">     * (page-leave path, no rate change wanted): */</span></div>
 <div class="line">    <a class="code hl_function" href="group__edge__ai__sensor__rate.html#gac870cf2df64d47104b93e47bae8d884d">ai_engine_resume_sensor</a>();</div>
 <div class="line">}</div>

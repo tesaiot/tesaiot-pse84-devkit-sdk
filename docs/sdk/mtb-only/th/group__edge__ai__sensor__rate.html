@@ -133,7 +133,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:gac870cf2df64d47104b93e47bae8d884d"><td class="mdescLeft">&#160;</td><td class="mdescRight">resume จังหวะค่าเริ่มต้นแบบยืนเดี่ยว; ห้ามเรียกติดกันกับการตั้งอัตรา  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>ฟังก์ชัน 2 ตัวที่ส่งคำขอเรื่องอัตราเซนเซอร์ไปยัง CM33 แบบอะซิงโครนัส หากส่งติดกัน resume อาจยกเลิกการเปลี่ยนอัตรา ข้อเท็จจริงข้อเดียวนั้นคือข้อกำหนดการเรียกใช้ทั้งหมดของหัวข้อนี้ </p>
+<div class="textblock"><p>ฟังก์ชัน 2 ตัว ตัวหนึ่งตั้งอัตราของเซนเซอร์ อีกตัวคืนค่าเริ่มต้น การเรียก ai_engine_set_sensor_rate() จะทำให้ข้อมูลเซนเซอร์กลับมาด้วยหากถูกหยุดไว้ ห้ามเรียก ai_engine_resume_sensor() ทันทีหลังจากนั้น เพราะอาจทำให้การเปลี่ยนอัตราถูกยกเลิก กฎข้อนี้คือข้อกำหนดการเรียกใช้ทั้งหมดของหัวข้อนี้ </p>
 <dl class="section user"><dt>variant ที่ใช้ได้</dt><dd>mtb-mpy และ mtb-only </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="ga15efbf77c476548788060a4bf2216cdb" name="ga15efbf77c476548788060a4bf2216cdb"></a>
@@ -152,8 +152,8 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>ตั้งช่วงเวลาการป้อนข้อมูลของเซนเซอร์วัดความเร่ง; ให้เรียกเดี่ยว ๆ และมีเจ้าของรายเดียว </p>
-<p>Set the accelerometer feed interval (20 = 50 Hz model rate, 100 = 10 Hz dashboard). Callable from any CM55 task. Call it on its own: an <a class="el" href="#gac870cf2df64d47104b93e47bae8d884d" title="resume จังหวะค่าเริ่มต้นแบบยืนเดี่ยว; ห้ามเรียกติดกันกับการตั้งอัตรา">ai_engine_resume_sensor()</a> issued right after it can cancel it.</p>
-<dl class="section user"><dt>ข้อกำหนดการเรียกใช้</dt><dd>ตั้งช่วงเวลาการป้อนข้อมูลของเซนเซอร์วัดความเร่ง (accelerometer) — เป็น 20 (อัตราของโมเดลที่ 50 Hz) หรือ 100 (dashboard ที่ 10 Hz) คำขอนี้ถูกส่งไปยัง CM33 แบบอะซิงโครนัส และยังทำให้การส่งข้อมูลเซนเซอร์กลับมาทำงานต่อด้วย เรียกได้จาก CM55 task ใด ๆ <b>ห้ามเรียกติดกันกับ <a class="el" href="#gac870cf2df64d47104b93e47bae8d884d" title="resume จังหวะค่าเริ่มต้นแบบยืนเดี่ยว; ห้ามเรียกติดกันกับการตั้งอัตรา">ai_engine_resume_sensor()</a></b>: resume ที่ออกไปขณะที่คำขอนี้ยังค้างอยู่อาจยกเลิกมัน แล้ว CM33 จะหยุดการส่งข้อมูลเซนเซอร์แทนการเปลี่ยนอัตรา ให้การเปลี่ยนอัตรามี<b>เจ้าของรายเดียว</b> — เฟิร์มแวร์ที่ส่งมอบตัดสินอัตราจากจุดเดียว: ยกขึ้นเป็น 50 Hz เมื่อโมเดลที่เริ่มทำงาน (หรือสมาชิกรายใดก็ตามของ set ที่เริ่มทำงาน) เป็น <span class="tt"><a class="el" href="ai__engine_8h.html#ad9ddc07b091aca199ea293e003c5f4dba09789e4f9d364c52d4df9702df364e55">AI_SENSOR_IMU</a></span> หลังจาก <a class="el" href="group__edge__ai__lifecycle.html#gab5a0ce308a2edcc9badb495b4a0db9fe" title="เปิดใช้งานโมเดล (หรือ set) ด้วยดัชนี แล้วเริ่มการอนุมาน; ต้องตรวจค่าที่คืนมา">ai_engine_start()</a> คืนค่า true แล้วเท่านั้น และลดลงทุกครั้งที่ <a class="el" href="group__edge__ai__lifecycle.html#ga5493760d54b86634f84a1e3a412a58dd" title="หยุดโมเดลที่ active อยู่ (idempotent); ต้องจับคู่กับการลดอัตราเซนเซอร์ลง">ai_engine_stop()</a> </dd></dl>
+<p>Set the accelerometer feed interval (20 = 50 Hz model rate, 100 = 10 Hz dashboard). Callable from any CM55 task. Calling it also restarts sensor data if it was paused. Do not call <a class="el" href="#gac870cf2df64d47104b93e47bae8d884d" title="resume จังหวะค่าเริ่มต้นแบบยืนเดี่ยว; ห้ามเรียกติดกันกับการตั้งอัตรา">ai_engine_resume_sensor()</a> right after it; that can undo the rate change.</p>
+<dl class="section user"><dt>ข้อกำหนดการเรียกใช้</dt><dd>ตั้งช่วงเวลาการป้อนข้อมูลของเซนเซอร์วัดความเร่ง (accelerometer) — เป็น 20 (อัตราของโมเดลที่ 50 Hz) หรือ 100 (dashboard ที่ 10 Hz) เรียกได้จาก CM55 task ใด ๆ การเรียกฟังก์ชันนี้จะทำให้ข้อมูลเซนเซอร์กลับมาด้วยหากถูกหยุดไว้ <b>ห้ามเรียก <a class="el" href="#gac870cf2df64d47104b93e47bae8d884d" title="resume จังหวะค่าเริ่มต้นแบบยืนเดี่ยว; ห้ามเรียกติดกันกับการตั้งอัตรา">ai_engine_resume_sensor()</a> ทันทีหลังจากนั้น</b> เพราะอาจทำให้การเปลี่ยนอัตราถูกยกเลิก ให้การเปลี่ยนอัตรามี<b>เจ้าของรายเดียว</b> เฟิร์มแวร์ที่ส่งมอบตัดสินอัตราจากจุดเดียว: ยกขึ้นเป็น 50 Hz เมื่อโมเดลที่เริ่มทำงาน (หรือสมาชิกรายใดก็ตามของ set ที่เริ่มทำงาน) เป็น <span class="tt"><a class="el" href="ai__engine_8h.html#ad9ddc07b091aca199ea293e003c5f4dba09789e4f9d364c52d4df9702df364e55">AI_SENSOR_IMU</a></span> หลังจาก <a class="el" href="group__edge__ai__lifecycle.html#gab5a0ce308a2edcc9badb495b4a0db9fe" title="เปิดใช้งานโมเดล (หรือ set) ด้วยดัชนี แล้วเริ่มการอนุมาน; ต้องตรวจค่าที่คืนมา">ai_engine_start()</a> คืนค่า true แล้วเท่านั้น และลดลงทุกครั้งที่ <a class="el" href="group__edge__ai__lifecycle.html#ga5493760d54b86634f84a1e3a412a58dd" title="หยุดโมเดลที่ active อยู่ (idempotent); ต้องจับคู่กับการลดอัตราเซนเซอร์ลง">ai_engine_stop()</a> </dd></dl>
 <dl class="section user"><dt>variant ที่ใช้ได้</dt><dd>mtb-mpy และ mtb-only </dd></dl>
 
 </div>
@@ -175,22 +175,22 @@ Functions</h2></td></tr>
 
 <p>resume จังหวะค่าเริ่มต้นแบบยืนเดี่ยว; ห้ามเรียกติดกันกับการตั้งอัตรา </p>
 <p>Restore the default sensor cadence after a model session. Use it on its own, not in the same breath as <a class="el" href="#ga15efbf77c476548788060a4bf2216cdb" title="ตั้งช่วงเวลาการป้อนข้อมูลของเซนเซอร์วัดความเร่ง; ให้เรียกเดี่ยว ๆ และมีเจ้าของรายเดียว">ai_engine_set_sensor_rate()</a>.</p>
-<dl class="section user"><dt>ข้อกำหนดการเรียกใช้</dt><dd>คืนจังหวะเซนเซอร์ค่าเริ่มต้นหลังจบเซสชันของโมเดล ด้วยการส่งคำขอ resume <b>ไม่มีผู้เรียกอยู่ที่ใดเลยในเฟิร์มแวร์ที่ส่งมอบจริง</b> (ไม่ปรากฏใน <span class="tt">consumer_must_provide.txt</span>) กฎห้ามใช้อย่างชัดแจ้ง: <b>ห้ามเรียกทันทีหลัง <a class="el" href="#ga15efbf77c476548788060a4bf2216cdb" title="ตั้งช่วงเวลาการป้อนข้อมูลของเซนเซอร์วัดความเร่ง; ให้เรียกเดี่ยว ๆ และมีเจ้าของรายเดียว">ai_engine_set_sensor_rate()</a></b> — คำขอทั้งสองเป็นแบบอะซิงโครนัส และ resume อาจยกเลิกคำขอเปลี่ยนอัตราที่ยังค้างอยู่ ซึ่งเคยทำให้การป้อนข้อมูล Edge AI ฝั่ง MicroPython ล้วนค้างไป (<span class="tt">result() == None</span>) บนฮาร์ดแวร์จริง อีกทั้งยังไม่จำเป็นต้องเรียกหลังการเปลี่ยนอัตรา: set_sensor_rate() ทำให้การส่งข้อมูลเซนเซอร์กลับมาทำงานต่ออยู่แล้ว การใช้ที่ถูกต้องคือการส่งแบบ<b>ยืนเดี่ยว</b> โดยไม่มีคำขอเปลี่ยนอัตราค้างอยู่ (เช่น เส้นทางออกจากหน้าที่ไม่ต้องการเปลี่ยนอัตรา) เรียกจาก CM55 task context </dd></dl>
+<dl class="section user"><dt>ข้อกำหนดการเรียกใช้</dt><dd>คืนจังหวะเซนเซอร์ค่าเริ่มต้นหลังจบเซสชันของโมเดล <b>ไม่มีผู้เรียกอยู่ที่ใดเลยในเฟิร์มแวร์ที่ส่งมอบจริง</b> (ไม่ปรากฏใน <span class="tt">consumer_must_provide.txt</span>) กฎห้ามใช้อย่างชัดแจ้ง: <b>ห้ามเรียกทันทีหลัง <a class="el" href="#ga15efbf77c476548788060a4bf2216cdb" title="ตั้งช่วงเวลาการป้อนข้อมูลของเซนเซอร์วัดความเร่ง; ให้เรียกเดี่ยว ๆ และมีเจ้าของรายเดียว">ai_engine_set_sensor_rate()</a></b> เพราะอาจทำให้การเปลี่ยนอัตราถูกยกเลิก และบนฮาร์ดแวร์จริงเคยทำให้การป้อนข้อมูล Edge AI ฝั่ง MicroPython ล้วนไม่มีข้อมูลเข้า (<span class="tt">result() == None</span>) อีกทั้งยังไม่จำเป็นต้องเรียกหลังการเปลี่ยนอัตรา เพราะการเรียก set_sensor_rate() จะทำให้ข้อมูลเซนเซอร์กลับมาด้วยหากถูกหยุดไว้ การใช้ที่ถูกต้องคือการเรียก<b>เดี่ยว ๆ</b> โดยไม่ได้เพิ่งเปลี่ยนอัตรา (เช่น เส้นทางออกจากหน้าที่ไม่ต้องการเปลี่ยนอัตรา) เรียกจาก CM55 task context </dd></dl>
 <dl class="section user"><dt>variant ที่ใช้ได้</dt><dd>mtb-mpy และ mtb-only</dd></dl>
 <dl class="section user"><dt>ตัวอย่าง (เขียนขึ้นเอง — ไม่มี call site ในของที่ส่งมอบจริง)</dt><dd></dd></dl>
 <p>ตัวอย่างด้านล่าง<b>แสดง anti-pattern</b>: ลำดับที่กำกับว่า WRONG ไว้ในกรอบคือสิ่งที่ห้ามเขียน ส่วนการเรียกเดี่ยว ๆ ที่ตามมาคือรูปแบบเดียวที่ถูกต้อง  </p><div class="fragment"><div class="line"><a class="code hl_function" href="wifi__saved_8h.html#ab898071398b359603a35c202e9c65f3b">__attribute__</a>((used))</div>
 <div class="line"><span class="keyword">static</span> <span class="keywordtype">void</span> bento_ex_ai_engine_resume_sensor(<span class="keywordtype">void</span>)</div>
 <div class="line">{</div>
-<div class="line">    <span class="comment">/* WRONG — the two requests can cancel each other (see the box):</span></div>
+<div class="line">    <span class="comment">/* WRONG: the second call can undo the rate change (see the box):</span></div>
 <div class="line"><span class="comment">     *</span></div>
-<div class="line"><span class="comment">     *   ai_engine_set_sensor_rate(100u);   // rate request, in flight...</span></div>
-<div class="line"><span class="comment">     *   ai_engine_resume_sensor();         // ...can cancel it -&gt; PAUSE</span></div>
+<div class="line"><span class="comment">     *   ai_engine_set_sensor_rate(100u);   // rate change...</span></div>
+<div class="line"><span class="comment">     *   ai_engine_resume_sensor();         // ...can be undone here</span></div>
 <div class="line"><span class="comment">     *</span></div>
-<div class="line"><span class="comment">     * RIGHT — set_sensor_rate alone already resumes the sensor push:</span></div>
+<div class="line"><span class="comment">     * RIGHT: set_sensor_rate alone; it also restarts sensor data if it was paused:</span></div>
 <div class="line"><span class="comment">     *</span></div>
 <div class="line"><span class="comment">     *   ai_engine_set_sensor_rate(100u);   // walk down to dashboard rate</span></div>
 <div class="line"><span class="comment">     *</span></div>
-<div class="line"><span class="comment">     * RIGHT — resume on its own, with no rate change in flight</span></div>
+<div class="line"><span class="comment">     * RIGHT: resume on its own, with no rate change just made</span></div>
 <div class="line"><span class="comment">     * (page-leave path, no rate change wanted): */</span></div>
 <div class="line">    <a class="code hl_function" href="#gac870cf2df64d47104b93e47bae8d884d">ai_engine_resume_sensor</a>();</div>
 <div class="line">}</div>

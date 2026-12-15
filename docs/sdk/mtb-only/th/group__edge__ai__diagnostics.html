@@ -142,12 +142,12 @@ Functions</h2></td></tr>
 <tr class="memitem:ga0ee230bebbd60b68e06bb551a57a573b" id="r_ga0ee230bebbd60b68e06bb551a57a573b"><td class="memItemLeft">int32_t&#160;</td><td class="memItemRight"><a class="el" href="#ga0ee230bebbd60b68e06bb551a57a573b">ai_engine_last_init_rc</a> (void)</td></tr>
 <tr class="memdesc:ga0ee230bebbd60b68e06bb551a57a573b"><td class="mdescLeft">&#160;</td><td class="mdescRight">รหัสที่คืนจาก init() ของโมเดลครั้งล่าสุด: 0x7FFFFFFF = ไม่เคยถูกเรียก; 0 = ปกติ  <br /></td></tr>
 <tr class="memitem:gafea8b2d9b6cd68d378b7b997029aa824" id="r_gafea8b2d9b6cd68d378b7b997029aa824"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#gafea8b2d9b6cd68d378b7b997029aa824">ai_engine_stale_drops</a> (void)</td></tr>
-<tr class="memdesc:gafea8b2d9b6cd68d378b7b997029aa824"><td class="mdescLeft">&#160;</td><td class="mdescRight">ตัวนับเพื่อการวินิจฉัย: ผลตัดสินที่ engine ไม่ได้เผยแพร่  <br /></td></tr>
+<tr class="memdesc:gafea8b2d9b6cd68d378b7b997029aa824"><td class="mdescLeft">&#160;</td><td class="mdescRight">ตัวนับเพื่อการวินิจฉัย: จำนวนผลลัพธ์จาก NPU ที่เอนจินไม่ได้เผยแพร่  <br /></td></tr>
 <tr class="memitem:ga9d7f3831484b32c05384b5215a10263b" id="r_ga9d7f3831484b32c05384b5215a10263b"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#ga9d7f3831484b32c05384b5215a10263b">ai_engine_npu_cycles</a> (void)</td></tr>
 <tr class="memdesc:ga9d7f3831484b32c05384b5215a10263b"><td class="mdescLeft">&#160;</td><td class="mdescRight">จำนวน cycle ของ NPU ที่สะสมมาถึงตอนนี้; ไม่ใช่หลักฐานว่ามีการอนุมานใดเสร็จสิ้น  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>การอ่านตัวนับธรรมดา 9 ตัว ทุกตัวสะสมค่าตลอดรอบการบูตเว้นแต่จะระบุไว้เป็นอย่างอื่น; <b>ผลต่างในช่วงเวลาหนึ่งคือสัญญาณที่ต้องดู ไม่ใช่ยอดรวม</b> ทุกตัวไม่มีความหมายตราบใดที่ <a class="el" href="group__edge__ai__lifecycle.html#ga44db8067cfc46371122b4f0e59b16b88" title="ขนาด stack ที่ inference task ได้รับ หน่วยเป็นเวิร์ด; 0 = engine ไม่เคยเริ่มทำงาน — เป็น gate สากล">ai_engine_stack_words()</a> ยังเป็น 0 เมื่ออยู่บนคอร์เดียวกัน ตัวนับเหล่านี้ป้อนบรรทัดสถิติที่ออกวินาทีละครั้งของหน้า Edge AI (<span class="tt">push/s feed/s flush/s … init N/M rc R stale S</span>); เมื่ออยู่นอกคอร์ ตัวนับเหล่านี้เดินทางไปกับเวิร์ดของสัญญาณชีพ (nibble ที่อัดไว้ ดูบท E4 ของ tutorial) และไปกับการดึงค่า <span class="tt">Q_DIAG</span> ที่กลายเป็น <span class="tt">edge_ai.diag()</span> เงื่อนไขผ่านของ engine ที่แข็งแรง: <a class="el" href="#ga9d7f3831484b32c05384b5215a10263b" title="จำนวน cycle ของ NPU ที่สะสมมาถึงตอนนี้; ไม่ใช่หลักฐานว่ามีการอนุมานใดเสร็จสิ้น">ai_engine_npu_cycles()</a> ต้องเดินหน้า <b>ขณะที่</b> <a class="el" href="#gafea8b2d9b6cd68d378b7b997029aa824" title="ตัวนับเพื่อการวินิจฉัย: ผลตัดสินที่ engine ไม่ได้เผยแพร่">ai_engine_stale_drops()</a> นิ่งอยู่กับที่ — <span class="tt">ml_state</span> เพียงอย่างเดียวเชื่อถือไม่ได้ มีเพียงฟิลด์ <span class="tt">"feed"</span> ใน diag เท่านั้นที่รายงานปริมาณที่โมเดลรับเข้าไป </p>
+<div class="textblock"><p>การอ่านตัวนับธรรมดา 9 ตัว ทุกตัวสะสมค่าตลอดรอบการบูตเว้นแต่จะระบุไว้เป็นอย่างอื่น; <b>ผลต่างในช่วงเวลาหนึ่งคือสัญญาณที่ต้องดู ไม่ใช่ยอดรวม</b> ทุกตัวไม่มีความหมายตราบใดที่ <a class="el" href="group__edge__ai__lifecycle.html#ga44db8067cfc46371122b4f0e59b16b88" title="ขนาด stack ที่ inference task ได้รับ หน่วยเป็นเวิร์ด; 0 = engine ไม่เคยเริ่มทำงาน — เป็น gate สากล">ai_engine_stack_words()</a> ยังเป็น 0 เมื่ออยู่บนคอร์เดียวกัน ตัวนับเหล่านี้ป้อนบรรทัดสถิติที่ออกวินาทีละครั้งของหน้า Edge AI (<span class="tt">push/s feed/s flush/s … init N/M rc R stale S</span>); เมื่ออยู่นอกคอร์ ตัวนับเหล่านี้เดินทางไปกับเวิร์ดของสัญญาณชีพ (nibble ที่อัดไว้ ดูบท E4 ของ tutorial) และไปกับการดึงค่า <span class="tt">Q_DIAG</span> ที่กลายเป็น <span class="tt">edge_ai.diag()</span> การตรวจว่าการทำงานหยุดชะงัก: <a class="el" href="#ga831f6abdc362a85bf8a7e610bf44e761" title="จำนวนการดึงคิวที่สำเร็จ; ค้างนิ่งขณะที่ dq_calls ไต่ขึ้น = NPU หยุดนิ่ง">ai_engine_dq_ok()</a> ค้างนิ่งขณะที่ <a class="el" href="#gafcdabca3e5d31b7de5266c9a8a77b876" title="จำนวนครั้งที่พยายามดึงคิว; ให้จับคู่กับ ai_engine_dq_ok() เพื่อตรวจการหยุดนิ่ง">ai_engine_dq_calls()</a> ยังเพิ่มขึ้น ส่วน <a class="el" href="#ga9d7f3831484b32c05384b5215a10263b" title="จำนวน cycle ของ NPU ที่สะสมมาถึงตอนนี้; ไม่ใช่หลักฐานว่ามีการอนุมานใดเสร็จสิ้น">ai_engine_npu_cycles()</a> เป็นเพียงสัญญาณคร่าว ๆ ว่า NPU กำลังถูกใช้งาน และ <span class="tt">ml_state</span> เพียงอย่างเดียวเชื่อถือไม่ได้ มีเพียงฟิลด์ <span class="tt">"feed"</span> ใน diag เท่านั้นที่รายงานปริมาณที่โมเดลรับเข้าไป </p>
 <dl class="section user"><dt>variant ที่ใช้ได้</dt><dd>mtb-mpy และ mtb-only </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="ga56a55173790814109eebf41b06a77f61" name="ga56a55173790814109eebf41b06a77f61"></a>
@@ -342,11 +342,9 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>ตัวนับเพื่อการวินิจฉัย: ผลตัดสินที่ engine ไม่ได้เผยแพร่ </p>
-<p>Diagnostic counter: verdicts the engine did not publish. Cumulative for the boot; not proof on its own that the NPU misbehaved.</p>
-<p>Diagnostic counter: verdicts the engine did not publish. Cumulative for the boot; not proof on its own that the NPU misbehaved.</p>
-<p>The signature of a stalling NPU remains <a class="el" href="#ga831f6abdc362a85bf8a7e610bf44e761" title="จำนวนการดึงคิวที่สำเร็จ; ค้างนิ่งขณะที่ dq_calls ไต่ขึ้น = NPU หยุดนิ่ง">ai_engine_dq_ok()</a> frozen while <a class="el" href="#gafcdabca3e5d31b7de5266c9a8a77b876" title="จำนวนครั้งที่พยายามดึงคิว; ให้จับคู่กับ ai_engine_dq_ok() เพื่อตรวจการหยุดนิ่ง">ai_engine_dq_calls()</a> climbs. Cumulative for the boot — deliberately not cleared on a model switch, unlike the pipeline counters.</p>
-<dl class="section user"><dt>ข้อกำหนดการเรียกใช้</dt><dd>ตัวนับเพื่อการวินิจฉัย: จำนวนผลตัดสินที่ engine ไม่ได้เผยแพร่ สะสมตลอดรอบการบูต และไม่ใช่หลักฐานในตัวเองว่า NPU ทำงานผิดพลาด</dd></dl>
+<p>ตัวนับเพื่อการวินิจฉัย: จำนวนผลลัพธ์จาก NPU ที่เอนจินไม่ได้เผยแพร่ </p>
+<p>Diagnostic count of NPU results the engine did not publish. A flat value alone does not prove the NPU is healthy; use dq_ok against dq_calls to detect a stall.</p>
+<dl class="section user"><dt>ข้อกำหนดการเรียกใช้</dt><dd>ตัวนับเพื่อการวินิจฉัย: จำนวนผลลัพธ์จาก NPU ที่เอนจินไม่ได้เผยแพร่ ค่าที่นิ่งอยู่เพียงอย่างเดียวไม่ได้พิสูจน์ว่า NPU ทำงานปกติ ให้ใช้ dq_ok เทียบกับ dq_calls เพื่อตรวจว่าการทำงานหยุดชะงักหรือไม่</dd></dl>
 <dl class="section user"><dt>variant ที่ใช้ได้</dt><dd>mtb-mpy และ mtb-only </dd></dl>
 
 </div>
@@ -367,8 +365,8 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>จำนวน cycle ของ NPU ที่สะสมมาถึงตอนนี้; ไม่ใช่หลักฐานว่ามีการอนุมานใดเสร็จสิ้น </p>
-<p>NPU cycles accumulated so far. A coarse activity reading only; it does not prove that any particular inference completed.</p>
-<dl class="section user"><dt>ข้อกำหนดการเรียกใช้</dt><dd>จำนวน cycle ของ NPU ที่สะสมมาถึงตอนนี้ เป็นค่าอ่านหยาบ ๆ ว่ามีกิจกรรมของ NPU จึง<b>ไม่ใช่หลักฐานว่ามีการอนุมานใดเสร็จสิ้น</b> เป็น <span class="tt">u64</span> ที่ถูกแยกเป็นครึ่งสูงกับครึ่งต่ำเมื่อส่งผ่านสาย IPC </dd></dl>
+<p>NPU cycles accumulated so far. A rough sign that the NPU is in use; it does not prove that any particular inference completed.</p>
+<dl class="section user"><dt>ข้อกำหนดการเรียกใช้</dt><dd>จำนวน cycle ของ NPU ที่สะสมมาถึงตอนนี้ เป็นเพียงสัญญาณคร่าว ๆ ว่า NPU กำลังถูกใช้งาน จึง<b>ไม่ใช่หลักฐานว่ามีการอนุมานใดเสร็จสิ้น</b> เป็น <span class="tt">u64</span> ที่ถูกแยกเป็นครึ่งสูงกับครึ่งต่ำเมื่อส่งผ่านสาย IPC </dd></dl>
 <dl class="section user"><dt>variant ที่ใช้ได้</dt><dd>mtb-mpy และ mtb-only </dd></dl>
 
 </div>

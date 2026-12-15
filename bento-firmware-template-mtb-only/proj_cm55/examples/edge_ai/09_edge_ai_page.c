@@ -22,8 +22,8 @@
  *       connectivity slots for itself.
  *   page_edge_ai_render(snap)              called on every UI tick with a
  *       FRESH sensorhub snapshot. It reads snap->bmi270.sequence to compute
- *       the push rate, so handing it the same snapshot twice reports a stalled
- *       sensor that is not stalled.
+ *       the sensor rate, so handing it the same snapshot twice reports a
+ *       stalled sensor that is not stalled.
  *   page_edge_ai_destroy()                 called on page exit. It deliberately
  *       leaves the model RUNNING -- stopping on exit would kill the session the
  *       moment a visitor navigated away, and the engine is idle-cheap.
@@ -120,16 +120,16 @@ int example_cm55_edge_ai_page(lv_obj_t *parent)
 
     if (!snap.has_bmi270) {
         sdk_example_logf("no BMI270 in the snapshot. render() would draw, but its"
-                         " push-rate line stays 0 Hz and no IMU model can run");
-        sdk_example_logf("CM33 has not pushed a sample yet -- check the IPC link"
-                         " before blaming the page");
+                         " sensor-rate line stays 0 Hz and no IMU model can run");
+        sdk_example_logf("no IMU samples are arriving yet -- check that the"
+                         " motion sensor is enabled before blaming the page");
         return SDK_EX_NO_DATA;
     }
 
     sdk_example_logf("snapshot ready: bmi270 seq=%u, changed=%s",
                      (unsigned)snap.bmi270.sequence,
                      snap.bmi270_changed ? "yes" : "no");
-    sdk_example_logf("render() derives the push rate from that sequence number,"
+    sdk_example_logf("render() derives the sensor rate from that sequence number,"
                      " so give it a FRESH snapshot every tick -- reusing one"
                      " reads as a stalled sensor");
     sdk_example_logf("the manager's loop is exactly: snapshot -> render, then"

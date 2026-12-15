@@ -91,23 +91,11 @@ static mp_obj_t deepcraft_sched_trampoline(mp_obj_t packed_obj)
 static MP_DEFINE_CONST_FUN_OBJ_1(deepcraft_sched_trampoline_obj,
                                  deepcraft_sched_trampoline);
 
-/* DEEPCRAFT models are trained at a fixed sample rate -- 50 Hz for the motion
- * model -- and the sensor task's 10 Hz dashboard default stretches every
- * gesture far past the window the model learned. The rate has to follow the
- * model's lifetime, and this callback is the only place that sees that
- * lifetime from the core that owns the sensor: CM33.
- *
- * Doing it here rather than from CM55 is deliberate. CM55 has no direct handle
- * on the rate and its control message to CM33 proved unreliable, whereas these
- * events already arrive over the model link on every path -- a MicroPython
- * m.start() and a tap on the Edge AI page both end in a READY event here. */
-/* Engine event cb — RX task context: no allocation, schedule only. */
+/* Engine event cb — RX task context: no allocation, schedule only.
+ * The sensor rate is set on CM55 when a model starts or stops (see
+ * ai_engine_set_sensor_rate()); this callback only forwards events. */
 static void engine_event_cb(va_model_events_t event, uint32_t value)
 {
-    /* No rate control here. The rate is set on CM55 by the deepcraft task's
-     * START/STOP handler (ai_engine_set_sensor_rate), which runs for BOTH the
-     * MicroPython start and the on-screen C tap. Setting it here too only
-     * masked whether that shared path actually works. */
     mp_int_t packed = ((mp_int_t)event << 16) | (mp_int_t)(value & 0xFFFFu);
     (void)mp_sched_schedule(MP_OBJ_FROM_PTR(&deepcraft_sched_trampoline_obj),
                             MP_OBJ_NEW_SMALL_INT(packed));

@@ -1407,7 +1407,7 @@ The Sensor Auto Task is a background FreeRTOS task that periodically reads all e
 | `AUTO_IPC_RETRY_DELAY_US` | 100 | Delay between IPC retries |
 | `AUTO_IPC_GAP_US` | 200 | Gap between consecutive IPC messages |
 | `AUTO_I2C_LOCK_TIMEOUT_MS` | 50 | I2C mutex wait timeout |
-| Default interval | 100 ms | Default push rate (10 Hz) |
+| Default interval | 100 ms | Default rate (10 Hz) |
 
 ### 9.3 Functions
 

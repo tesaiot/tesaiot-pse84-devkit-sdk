@@ -280,7 +280,7 @@ bool radar_ai_frame_next(int16_t *out, uint32_t *cursor)
         return false;                              /* nothing new */
     }
     if ((wr - *cursor) >= RADAR_AI_RING_DEPTH) {
-        /* Fell behind a whole ring: resync to the oldest still-valid chirp. */
+        /* Reader fell behind: continue from the oldest available chirp. */
         *cursor = wr - (RADAR_AI_RING_DEPTH - 1u);
     }
     const int16_t *slot = s_ai_ring[*cursor % RADAR_AI_RING_DEPTH];
@@ -288,8 +288,7 @@ bool radar_ai_frame_next(int16_t *out, uint32_t *cursor)
         out[i] = slot[i];
     }
     __DMB();
-    /* Torn iff the writer lapped this slot DURING the copy — detectable from
-     * the index distance alone, no retry loop, no spin. */
+    /* Discard the copy if it is no longer valid. */
     if ((s_ai_wr - *cursor) >= RADAR_AI_RING_DEPTH) {
         *cursor = s_ai_wr - (RADAR_AI_RING_DEPTH - 1u);
         return false;
@@ -503,14 +502,8 @@ static void radar_process_data(void)
 #endif
         s_frames_total++;   /* liveness tick for the stall watchdog (all builds) */
 
-        /* NO per-frame re-trigger. The P0 register list (training-rig config)
-         * free-runs the sensor at FRAME_REPETITION_TIME = 5.00407 ms (200 fps)
-         * from the single start_frame() in init. Re-writing FRAME_START here
-         * restarted the frame sequencer every processed frame, so the real
-         * capture rate collapsed to the task loop's pace (~88 fps measured) —
-         * a 2.3x time-stretch that broke the DEEPCRAFT radar model's
-         * inter-chirp Doppler pattern (Push hypersensitive, Circle never
-         * seen). The hardware timer owns the cadence; we only drain. */
+        /* No per-frame re-trigger: the hardware timer sets the chirp
+         * cadence; this loop only drains. */
 
         /* --- Motion-based presence detection ---
          * Absolute energy is dominated by static clutter (~2M) and doesn't

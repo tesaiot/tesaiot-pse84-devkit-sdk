@@ -133,7 +133,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:gac870cf2df64d47104b93e47bae8d884d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Standalone resume of the default cadence; never back-to-back with a rate set.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Two functions that send asynchronous sensor-rate requests to CM33. Issued back to back, a resume can cancel a rate change. That single fact is the whole contract of this topic. </p>
+<div class="textblock"><p>Two functions: one sets the sensor rate, the other restores the default. Calling ai_engine_set_sensor_rate() also restarts sensor data if it was paused. Do not call ai_engine_resume_sensor() right after it; that can undo the rate change. That rule is the whole contract of this topic. </p>
 <dl class="section user"><dt>Variant</dt><dd>mtb-mpy and mtb-only </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="ga15efbf77c476548788060a4bf2216cdb" name="ga15efbf77c476548788060a4bf2216cdb"></a>
@@ -152,8 +152,8 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Set the accelerometer feed interval; call it on its own, from one owner. </p>
-<p>Set the accelerometer feed interval (20 = 50 Hz model rate, 100 = 10 Hz dashboard). Callable from any CM55 task. Call it on its own: an <a class="el" href="#gac870cf2df64d47104b93e47bae8d884d" title="Standalone resume of the default cadence; never back-to-back with a rate set.">ai_engine_resume_sensor()</a> issued right after it can cancel it.</p>
-<dl class="section user"><dt>Contract</dt><dd>Sets the accelerometer feed interval — 20 (50 Hz model rate) or 100 (10 Hz dashboard). The request goes to CM33 asynchronously, and it also resumes the sensor push. Callable from any CM55 task. <b>Never call it back-to-back with <a class="el" href="#gac870cf2df64d47104b93e47bae8d884d" title="Standalone resume of the default cadence; never back-to-back with a rate set.">ai_engine_resume_sensor()</a></b>: a resume issued while this request is still in flight can cancel it, and CM33 then pauses the sensor push instead of changing its rate. Give rate changes <b>one owner</b> — the shipped firmware decides the rate in one place: it raises it to 50 Hz when the started model (or <b>any</b> member of a started set) is <span class="tt"><a class="el" href="ai__engine_8h.html#ad9ddc07b091aca199ea293e003c5f4dba09789e4f9d364c52d4df9702df364e55">AI_SENSOR_IMU</a></span>, only after <a class="el" href="group__edge__ai__lifecycle.html#gab5a0ce308a2edcc9badb495b4a0db9fe" title="Activate a model (or set) by index and begin inferring; check the return.">ai_engine_start()</a> returned true, and walks it down on every <a class="el" href="group__edge__ai__lifecycle.html#ga5493760d54b86634f84a1e3a412a58dd" title="Stop the active model (idempotent); pair with a sensor-rate walk-down.">ai_engine_stop()</a>. </dd></dl>
+<p>Set the accelerometer feed interval (20 = 50 Hz model rate, 100 = 10 Hz dashboard). Callable from any CM55 task. Calling it also restarts sensor data if it was paused. Do not call <a class="el" href="#gac870cf2df64d47104b93e47bae8d884d" title="Standalone resume of the default cadence; never back-to-back with a rate set.">ai_engine_resume_sensor()</a> right after it; that can undo the rate change.</p>
+<dl class="section user"><dt>Contract</dt><dd>Sets the accelerometer feed interval: 20 (50 Hz model rate) or 100 (10 Hz dashboard). Callable from any CM55 task. Calling it also restarts sensor data if it was paused. <b>Do not call <a class="el" href="#gac870cf2df64d47104b93e47bae8d884d" title="Standalone resume of the default cadence; never back-to-back with a rate set.">ai_engine_resume_sensor()</a> right after it</b>; that can undo the rate change. Give rate changes <b>one owner</b>. The shipped firmware decides the rate in one place: it raises it to 50 Hz when the started model (or <b>any</b> member of a started set) is <span class="tt"><a class="el" href="ai__engine_8h.html#ad9ddc07b091aca199ea293e003c5f4dba09789e4f9d364c52d4df9702df364e55">AI_SENSOR_IMU</a></span>, only after <a class="el" href="group__edge__ai__lifecycle.html#gab5a0ce308a2edcc9badb495b4a0db9fe" title="Activate a model (or set) by index and begin inferring; check the return.">ai_engine_start()</a> returned true, and walks it down on every <a class="el" href="group__edge__ai__lifecycle.html#ga5493760d54b86634f84a1e3a412a58dd" title="Stop the active model (idempotent); pair with a sensor-rate walk-down.">ai_engine_stop()</a>. </dd></dl>
 <dl class="section user"><dt>Variant</dt><dd>mtb-mpy and mtb-only </dd></dl>
 
 </div>
@@ -175,22 +175,22 @@ Functions</h2></td></tr>
 
 <p>Standalone resume of the default cadence; never back-to-back with a rate set. </p>
 <p>Restore the default sensor cadence after a model session. Use it on its own, not in the same breath as <a class="el" href="#ga15efbf77c476548788060a4bf2216cdb" title="Set the accelerometer feed interval; call it on its own, from one owner.">ai_engine_set_sensor_rate()</a>.</p>
-<dl class="section user"><dt>Contract</dt><dd>Restores the default sensor cadence after a model session by sending a resume request. <b>No caller exists anywhere in shipped firmware</b> (absent from <span class="tt">consumer_must_provide.txt</span>). The explicit <b>anti-usage rule</b>: do not call it immediately after <a class="el" href="#ga15efbf77c476548788060a4bf2216cdb" title="Set the accelerometer feed interval; call it on its own, from one owner.">ai_engine_set_sensor_rate()</a>** — both requests are asynchronous, and the resume can cancel a rate request still in flight; this froze the pure-MicroPython Edge AI feed (<span class="tt">result() == None</span>) on real hardware. It is also unnecessary after a rate change: set_sensor_rate() already resumes the sensor push. The correct use is a standalone** send with no rate request in flight (a page-leave path that wants no rate change). CM55 task context. </dd></dl>
+<dl class="section user"><dt>Contract</dt><dd>Restores the default sensor cadence after a model session. <b>No caller exists anywhere in shipped firmware</b> (absent from <span class="tt">consumer_must_provide.txt</span>). The explicit <b>anti-usage rule</b>: do not call it right after <a class="el" href="#ga15efbf77c476548788060a4bf2216cdb" title="Set the accelerometer feed interval; call it on its own, from one owner.">ai_engine_set_sensor_rate()</a>; that can undo the rate change, and on real hardware it left the pure-MicroPython Edge AI feed with no data (<span class="tt">result() == None</span>). It is also unnecessary after a rate change: calling set_sensor_rate() also restarts sensor data if it was paused. The correct use is on its own, with no rate change just made (a page-leave path that wants no rate change). CM55 task context. </dd></dl>
 <dl class="section user"><dt>Variant</dt><dd>mtb-mpy and mtb-only</dd></dl>
 <dl class="section user"><dt>Example (authored — no shipped call site)</dt><dd></dd></dl>
 <p>The example below <b>teaches the anti-pattern</b>: the boxed WRONG sequence is what not to write, and the single call that follows is the only legal shape.  </p><div class="fragment"><div class="line"><a class="code hl_function" href="wifi__saved_8h.html#ab898071398b359603a35c202e9c65f3b">__attribute__</a>((used))</div>
 <div class="line"><span class="keyword">static</span> <span class="keywordtype">void</span> bento_ex_ai_engine_resume_sensor(<span class="keywordtype">void</span>)</div>
 <div class="line">{</div>
-<div class="line">    <span class="comment">/* WRONG — the two requests can cancel each other (see the box):</span></div>
+<div class="line">    <span class="comment">/* WRONG: the second call can undo the rate change (see the box):</span></div>
 <div class="line"><span class="comment">     *</span></div>
-<div class="line"><span class="comment">     *   ai_engine_set_sensor_rate(100u);   // rate request, in flight...</span></div>
-<div class="line"><span class="comment">     *   ai_engine_resume_sensor();         // ...can cancel it -&gt; PAUSE</span></div>
+<div class="line"><span class="comment">     *   ai_engine_set_sensor_rate(100u);   // rate change...</span></div>
+<div class="line"><span class="comment">     *   ai_engine_resume_sensor();         // ...can be undone here</span></div>
 <div class="line"><span class="comment">     *</span></div>
-<div class="line"><span class="comment">     * RIGHT — set_sensor_rate alone already resumes the sensor push:</span></div>
+<div class="line"><span class="comment">     * RIGHT: set_sensor_rate alone; it also restarts sensor data if it was paused:</span></div>
 <div class="line"><span class="comment">     *</span></div>
 <div class="line"><span class="comment">     *   ai_engine_set_sensor_rate(100u);   // walk down to dashboard rate</span></div>
 <div class="line"><span class="comment">     *</span></div>
-<div class="line"><span class="comment">     * RIGHT — resume on its own, with no rate change in flight</span></div>
+<div class="line"><span class="comment">     * RIGHT: resume on its own, with no rate change just made</span></div>
 <div class="line"><span class="comment">     * (page-leave path, no rate change wanted): */</span></div>
 <div class="line">    <a class="code hl_function" href="#gac870cf2df64d47104b93e47bae8d884d">ai_engine_resume_sensor</a>();</div>
 <div class="line">}</div>

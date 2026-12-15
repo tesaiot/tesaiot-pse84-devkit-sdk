@@ -13,7 +13,7 @@ typedef struct {
     uint32_t model_offset;          /* flatbuffer start, from this struct    */
     uint32_t model_bytes;           /* flatbuffer length                     */
     uint32_t model_crc32;           /* over the flatbuffer bytes             */
-    uint32_t arena_bytes;           /* tensor arena, or 0 to let CM55 probe  */
+    uint32_t arena_bytes;           /* tensor arena, or 0 to let CM55 choose */
     uint32_t frame_bytes;           /* one input frame, e.g. 6 floats = 24   */
     uint32_t window_depth;          /* frames per inference, e.g. 100        */
     uint32_t window_stride;         /* frames advanced per inference, e.g 10 */
