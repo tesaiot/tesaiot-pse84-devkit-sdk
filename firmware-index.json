@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-04T06:42:38Z",
+  "generated_at": "2026-12-15T05:52:39Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -715,6 +715,21 @@
       "release_tag": "fw-mpy-v2.8.7"
     },
     {
+      "sku": "TESAIOT-CLAW-AI-MPY-DEVKIT",
+      "firmware_uuid": "39db58bd-f159-522d-8d48-377512c21df3",
+      "firmware_version": "2.8.8",
+      "board": "KIT_PSE84_AI",
+      "family": "CLAW",
+      "file": "bento-micropython-devkit__KIT_PSE84_AI__v2.8.8.hex",
+      "sha256": "08b16b105d01139490bef3f5374f101c7e0dfd8e4e761d590ddf9d384fe79053",
+      "status": "OK",
+      "board_source": "fw-loader --info on KitProg3 0D0F1398012D2400 reported KIT_PSE84_AI on 2026-12-15, read at 11:56 +07 before the flash; that board was flashed with this exact hex (sha256 08b16b10...) at 12:19 +07, and its display (v2.8.8, Wi-Fi icon green), 30 scans in a row and 8 reconnects with a scan were checked at 12:22-12:50 +07",
+      "description": "Dev Kit เฟิร์มแวร์ 2.8.8: Wi-Fi สแกนไม่ค้างถาวรอีกต่อไป คำสั่งหยุดสแกนรอไม่เกิน 3 วินาทีแล้วจบการสแกนเอง ส่วนอื่นเหมือน 2.8.7 (ยังไม่ได้ทดสอบบนโต๊ะทดสอบ: กรณี AP ตัดลิงก์แล้วบอร์ดต่อกลับเอง)",
+      "release": true,
+      "board_verified": true,
+      "release_tag": "fw-mpy-v2.8.8"
+    },
+    {
       "sku": "TESAIOT-CLAW-EPC2-MPY",
       "firmware_uuid": "1b899225-533d-54c4-acae-d56188edb591",
       "family": "CLAW",
@@ -1208,6 +1223,21 @@
       "board_source": "fw-loader --info on KitProg3 181F13F9001E2400 reported KIT_PSE84_EVAL on 2026-12-04, read before the flash at 13:18 +07; that board was flashed with this exact hex (sha256 8fe60af5...) at 13:33-13:38 +07, and its display (v1.13.4, Controls card) and a TLS 8886 connect, retained publish and refusals were checked at 13:38-13:39 +07",
       "description": "Eva Kit เฟิร์มแวร์ 1.13.4: mqtt.connect(tls=True) ต่อ broker.bentoedge.com พอร์ต 8886 ด้วยชื่อผู้ใช้และรหัสผ่านของโปรแกรมเอง ตรวจใบรับรองและชื่อโฮสต์ และ mqtt.publish ส่งแบบ retain ได้ (retain=True)",
       "release_tag": "fw-eva-mpy-v1.13.4"
+    },
+    {
+      "sku": "TESAIOT-CLAW-EPC2-MPY",
+      "firmware_uuid": "1b899225-533d-54c4-acae-d56188edb591",
+      "firmware_version": "1.13.5",
+      "board": "KIT_PSE84_EVAL",
+      "family": "CLAW",
+      "file": "tesaiot-claw-epc2-mpy__KIT_EVAL_EPC2__v1.13.5.hex",
+      "sha256": "fccee751ece55e2273833b19e529dfbce868a1864d5b4d7d8f5a799c516600b8",
+      "status": "OK",
+      "board_source": "fw-loader --info on KitProg3 1E0C033C03272400 reported KIT_PSE84_EVAL on 2026-12-15, read at 11:56 +07 before the flash; that board was flashed with this exact hex (sha256 fccee751...) at 12:26 +07, and its version (1.13.5), Wi-Fi icon, 30 scans in a row and 8 reconnects with a scan were checked at 12:28-12:50 +07",
+      "description": "Eva Kit เฟิร์มแวร์ 1.13.5: Wi-Fi สแกนไม่ค้างถาวรอีกต่อไป คำสั่งหยุดสแกนรอไม่เกิน 3 วินาทีแล้วจบการสแกนเอง ส่วนอื่นเหมือน 1.13.4 (ยังไม่ได้ทดสอบบนโต๊ะทดสอบ: กรณี AP ตัดลิงก์แล้วบอร์ดต่อกลับเอง)",
+      "release": true,
+      "board_verified": true,
+      "release_tag": "fw-eva-mpy-v1.13.5"
     }
   ]
 }
