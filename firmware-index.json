@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-17T09:32:24Z",
+  "generated_at": "2026-12-17T14:29:06Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-EPC2-MPY",
       "firmware_uuid": "1b899225-533d-54c4-acae-d56188edb591",
-      "firmware_version": "1.13.6",
+      "firmware_version": "1.13.7",
       "board": "KIT_PSE84_EVAL",
       "family": "CLAW",
-      "file": "tesaiot-claw-epc2-mpy__KIT_EVAL_EPC2__v1.13.6.hex",
-      "sha256": "85fdaf612f5ef6ffb547de1cd2ceb6a25459fdddabd86a7b653b562b2fbdf836",
+      "file": "tesaiot-claw-epc2-mpy__KIT_EVAL_EPC2__v1.13.7.hex",
+      "sha256": "1a1973776d3c0d9e229c82ae90ea578d179f79326d83d42626e843b17516ace3",
       "status": "OK",
-      "release_tag": "fw-eva-mpy-v1.13.6",
+      "release_tag": "fw-eva-mpy-v1.13.7",
       "release": true,
       "board_verified": true,
-      "board_source": "fw-loader --info on KitProg3 1E0C033C03272400 reported KIT_PSE84_EVAL on 2026-12-17, read at 15:51 +07; that board was flashed with this exact hex (sha256 85fdaf61...) at 16:27 +07, and its version (1.13.6), ui.Seg7, the Pong example with sprites, 5 scans and the Wi-Fi icon were checked at 16:28-16:31 +07",
-      "description": "Eva Kit เฟิร์มแวร์ 1.13.6: ui.Seg7 แสดงตัวเลขเจ็ดส่วน และ game.Sprite แสดงภาพจริง (ไม้และลูกในเกม Pong) ส่วนอื่นเหมือน 1.13.5"
+      "board_source": "KitProg3 1E0C033C03272400, the Eva Kit that fw-loader --info reported as KIT_PSE84_EVAL on 2026-12-17 15:51 +07; that board was flashed with this exact hex (sha256 1a197377...) at 21:10 +07 (read-back gate pass), reported 1.13.7, and passed 3 rounds of reset, 12 s, 5 x wifi.scan() with 5 of 5 each at 21:14-21:23 +07",
+      "description": "Eva Kit เฟิร์มแวร์ 1.13.7: wifi.scan() ครั้งแรกหลัง reset ไม่ timeout แล้ว (รอให้บอร์ดต่อเครือข่ายที่บันทึกไว้ทีละขั้น) ส่วนอื่นเหมือน 1.13.6"
     },
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -1268,6 +1268,21 @@
       "release": true,
       "board_verified": true,
       "release_tag": "fw-eva-mpy-v1.13.5"
+    },
+    {
+      "sku": "TESAIOT-CLAW-EPC2-MPY",
+      "firmware_uuid": "1b899225-533d-54c4-acae-d56188edb591",
+      "firmware_version": "1.13.6",
+      "board": "KIT_PSE84_EVAL",
+      "family": "CLAW",
+      "file": "tesaiot-claw-epc2-mpy__KIT_EVAL_EPC2__v1.13.6.hex",
+      "sha256": "85fdaf612f5ef6ffb547de1cd2ceb6a25459fdddabd86a7b653b562b2fbdf836",
+      "status": "OK",
+      "release_tag": "fw-eva-mpy-v1.13.6",
+      "release": true,
+      "board_verified": true,
+      "board_source": "fw-loader --info on KitProg3 1E0C033C03272400 reported KIT_PSE84_EVAL on 2026-12-17, read at 15:51 +07; that board was flashed with this exact hex (sha256 85fdaf61...) at 16:27 +07, and its version (1.13.6), ui.Seg7, the Pong example with sprites, 5 scans and the Wi-Fi icon were checked at 16:28-16:31 +07",
+      "description": "Eva Kit เฟิร์มแวร์ 1.13.6: ui.Seg7 แสดงตัวเลขเจ็ดส่วน และ game.Sprite แสดงภาพจริง (ไม้และลูกในเกม Pong) ส่วนอื่นเหมือน 1.13.5"
     }
   ]
 }
