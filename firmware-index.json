@@ -1,7 +1,22 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-15T05:52:39Z",
+  "generated_at": "2026-12-17T08:51:29Z",
   "firmware": [
+    {
+      "sku": "TESAIOT-CLAW-EPC2-GAME",
+      "firmware_uuid": "9b0e7cdb-f851-5a50-80ae-0ac5f595dddc",
+      "firmware_version": "1.6.1",
+      "board": "KIT_PSE84_EVAL",
+      "family": "CLAW",
+      "file": "tesaiot-claw-epc2-game__KIT_EVAL_EPC2__v1.6.1.hex",
+      "sha256": "a3d6301c7d6e67e7f8f0516b70e7c22ebbdff9f4e31e6ac2ea61e890335b17e2",
+      "status": "OK",
+      "release_tag": "fw-eva-game-v1.6.1",
+      "release": true,
+      "board_verified": true,
+      "board_source": "fw-loader --info on KitProg3 1E0C033C03272400 reported KIT_PSE84_EVAL on 2026-12-17, read at 15:51 +07; that board was flashed with this exact hex (sha256 a3d6301c...) at 15:46 +07, and its VERSION (sku KIT_PSE84_EVAL_EPC2_002), bentoclaw.version() 1.6.1, 10 reads of motion() and sense.motion(), sense.ready(), ui.Seg7 and the Pong example were checked at 15:46-15:50 +07",
+      "description": "Game console firmware for the PSoC Edge Eval Kit: write games in MicroPython or C with the BENTO API, pictures and sound. 1.6.1 fixes 1.6.0: the board reports the Eva Kit SKU, sense.motion() and sense.ready() work, and ui.Seg7 draws seven-segment digits."
+    },
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
       "firmware_uuid": "c41a56e3-1cfc-5d63-b86c-e04846f76783",
