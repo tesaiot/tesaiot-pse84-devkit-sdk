@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T12:57:06Z",
+  "generated_at": "2026-12-19T13:43:14Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -1343,6 +1343,21 @@
       "board_verified": true,
       "board_source": "KitProg3 1E0C033C03272400, the Eva Kit that fw-loader --info reported as KIT_PSE84_EVAL on 2026-12-17 15:51 +07; that board was flashed with this exact hex (sha256 b8c140e9...) at 22:20 +07 (read-back gate pass), reported 1.13.8, passed 3 rounds of reset, 12 s, 5 x wifi.scan() with 5 of 5 each at 22:20-22:29 +07 and 3 rounds of 10 x wifi.scan() with 10 of 10 each at 22:30-22:50 +07; tesaiot.health() raised 'OPTIGA is not in this firmware' at 22:52 +07",
       "description": "Eva Kit เฟิร์มแวร์ 1.13.8: wifi.scan() ระหว่างบอร์ดต่อเครือข่ายที่บันทึกไว้ได้คิวทันทีหลัง scan ของบอร์ด (รอได้ถึง 30 วินาที) และคำสั่ง tesaiot.* แจ้งว่า OPTIGA is not in this firmware ส่วนอื่นเหมือน 1.13.7"
+    },
+    {
+      "sku": "TESAIOT-CLAW-EPC2-MPY",
+      "firmware_uuid": "1b899225-533d-54c4-acae-d56188edb591",
+      "firmware_version": "1.13.9",
+      "board": "KIT_PSE84_EVAL",
+      "family": "CLAW",
+      "file": "tesaiot-claw-epc2-mpy__KIT_EVAL_EPC2__v1.13.9.hex",
+      "sha256": "087a0c1d0b127500ec6bc298d990da3e07bb4c32a371b9a255786e60648dc547",
+      "status": "OK",
+      "board_verified": true,
+      "release": true,
+      "board_source": "KitProg3 1E0C033C03272400, the Eva Kit that fw-loader --info reported as KIT_PSE84_EVAL on 2026-12-17; that board was flashed with this exact hex (sha256 087a0c1d...) on 2026-12-19 and passed 10 of 10 TLS connections to BENTO Scene, the plain MQTT receive set, and 12 of 12 reconnects over TLS under each of two Smart HMI examples",
+      "description": "Eva Kit เฟิร์มแวร์ 1.13.9: mqtt เก็บข้อความล่าสุดของ 8 topic พร้อมกัน โปรแกรมที่รับอย่างเดียวไม่หลุดจาก broker และข้อความที่ใหญ่เกิน 2 KB ไม่ทำให้หลุด (แบบ TLS รับได้ถึงประมาณ 4 KB) ส่วนอื่นเหมือน 1.13.8",
+      "release_tag": "fw-eva-mpy-v1.13.9"
     }
   ]
 }
