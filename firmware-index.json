@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-17T16:24:27Z",
+  "generated_at": "2026-12-19T12:57:06Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -863,6 +863,21 @@
       "sha256": "a4cbbdf3bed36a6a62ecafc3c2b6f95bade6b43aadc09bdbf60dff2e821ef77c",
       "release_tag": "fw-eva-mpy-v1.6.1",
       "status": "OK"
+    },
+    {
+      "sku": "TESAIOT-CLAW-EPC2-GAME",
+      "firmware_uuid": "9b0e7cdb-f851-5a50-80ae-0ac5f595dddc",
+      "firmware_version": "1.6.2",
+      "board": "KIT_PSE84_EVAL",
+      "family": "CLAW",
+      "file": "tesaiot-claw-epc2-game__KIT_EVAL_EPC2__v1.6.2.hex",
+      "sha256": "e3a4a4d74131f0202fccf4684bcc7a157eb81651b7780e865a9b6f098d535d41",
+      "status": "OK",
+      "board_verified": true,
+      "release": true,
+      "board_source": "fw-loader --info on KitProg3 1E0C033C03272400 reported KIT_PSE84_EVAL on 2026-12-17; that same probe's board was flashed with this exact hex (sha256 e3a4a4d7...) on 2026-12-19, and version 1.6.2, 6 Wi-Fi joins after a reset, 20 scans, the MQTT receive set, sense.motion() and the Pong example were checked on it at 18:47-19:55 +07",
+      "description": "Game console firmware for the PSoC Edge Eval Kit: write games in MicroPython or C with the BENTO API, pictures and sound. 1.6.2 fixes 1.6.1: mqtt keeps the latest message of each of 8 topics, a program that only receives stays connected, and a message over 2 KB no longer ends the connection.",
+      "release_tag": "fw-eva-game-v1.6.2"
     },
     {
       "sku": "TESAIOT-CLAW-EPC2-MPY",
