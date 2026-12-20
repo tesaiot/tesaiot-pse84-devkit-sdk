@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-20T06:36:24Z",
+  "generated_at": "2026-12-20T09:47:55Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -1403,6 +1403,21 @@
       "board_source": "KitProg3 1E0C033C03272400, the Eva Kit that fw-loader --info reported as KIT_PSE84_EVAL on 2026-12-17; that board was flashed with this exact hex (sha256 087a0c1d...) on 2026-12-19 and passed 10 of 10 TLS connections to BENTO Scene, the plain MQTT receive set, and 12 of 12 reconnects over TLS under each of two Smart HMI examples",
       "description": "Eva Kit เฟิร์มแวร์ 1.13.9: mqtt เก็บข้อความล่าสุดของ 8 topic พร้อมกัน โปรแกรมที่รับอย่างเดียวไม่หลุดจาก broker และข้อความที่ใหญ่เกิน 2 KB ไม่ทำให้หลุด (แบบ TLS รับได้ถึงประมาณ 4 KB) ส่วนอื่นเหมือน 1.13.8",
       "release_tag": "fw-eva-mpy-v1.13.9"
+    },
+    {
+      "sku": "TESAIOT-CLAW-EPC2-MPY",
+      "firmware_uuid": "1b899225-533d-54c4-acae-d56188edb591",
+      "firmware_version": "1.13.10",
+      "board": "KIT_PSE84_EVAL",
+      "family": "CLAW",
+      "file": "tesaiot-claw-epc2-mpy__KIT_EVAL_EPC2__v1.13.10.hex",
+      "sha256": "300b7dcfb1850a3a93d2c71e4ee29173c1a376d5b2c8993c282d7c1c7a66b58a",
+      "status": "OK",
+      "board_verified": true,
+      "release": true,
+      "board_source": "KitProg3 1E0C033C03272400, the Eva Kit that fw-loader --info reported as KIT_PSE84_EVAL on 2026-12-17; that board was flashed with this exact hex (sha256 300b7dcf...) on 2026-12-20 and passed 280 of 280 MQTT connects, 10 of 10 reset-and-connect rounds and the MQTT receive set",
+      "description": "Eva Kit เฟิร์มแวร์ 1.13.10: ส่ง MQTT บนเครือข่ายช้าแล้วไม่หลุด, mqtt.connect() มีเวลาจำกัด 15 วินาที และข้อความที่พิมพ์ใน Serial Monitor ขณะต่อแบบ TLS ไม่หาย ส่วนอื่นเหมือน 1.13.9",
+      "release_tag": "fw-eva-mpy-v1.13.10"
     }
   ]
 }
