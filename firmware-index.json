@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T17:10:05Z",
+  "generated_at": "2026-12-20T05:01:18Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -908,6 +908,21 @@
       "sha256": "be9cffc72e2f1f9fa8542af16c47469a04154bed9e6966f0d8e3db32624c4714",
       "release_tag": "fw-eva-mpy-v1.6.2",
       "status": "OK"
+    },
+    {
+      "sku": "TESAIOT-CLAW-EPC2-GAME",
+      "firmware_uuid": "9b0e7cdb-f851-5a50-80ae-0ac5f595dddc",
+      "firmware_version": "1.6.3",
+      "board": "KIT_PSE84_EVAL",
+      "family": "CLAW",
+      "file": "tesaiot-claw-epc2-game__KIT_EVAL_EPC2__v1.6.3.hex",
+      "sha256": "727e4b77e55da4d41dd5a1a14ade232b26d94e8c9d399f1b619c92a7b48946b9",
+      "status": "OK",
+      "board_verified": true,
+      "release": true,
+      "board_source": "fw-loader --info on KitProg3 1E0C033C03272400 reported KIT_PSE84_EVAL on 2026-12-17; that same probe's board was flashed with this exact hex (sha256 727e4b77...) on 2026-12-20, and version 1.6.3, 3 Wi-Fi joins after a reset, 5 scans, the MQTT receive set, sense.motion() and the Pong example were checked on it",
+      "description": "Game console firmware for the PSoC Edge Eval Kit: write games in MicroPython or C with the BENTO API, pictures and sound. 1.6.3 joins Wi-Fi sooner after power-on when several networks are saved and some of them are not nearby.",
+      "release_tag": "fw-eva-game-v1.6.3"
     },
     {
       "sku": "TESAIOT-CLAW-EPC2-MPY",
