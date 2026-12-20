@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-20T12:22:18Z",
+  "generated_at": "2026-12-20T15:08:19Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -788,6 +788,21 @@
       "board_source": "fw-loader --info on KitProg3 0D0F1398012D2400 reported KIT_PSE84_AI on 2026-12-19; that board was flashed with this exact hex (sha256 6bad2ea0...) on 2026-12-20 and passed 20 of 20 messages with acknowledgements 4 s late, a broker restart, and 1,000 messages in order over TLS and over plain MQTT",
       "description": "Dev Kit เฟิร์มแวร์ 2.8.10: MQTT ไม่หลุดเมื่อ broker ตอบรับช้ากว่า 3 วินาที ส่วนอื่นเหมือน 2.8.9 (ต่อ broker ของตัวเองแบบ TLS ด้วย ca=, คำสั่ง tesaiot.* ใช้ชิป OPTIGA ได้)",
       "release_tag": "fw-mpy-v2.8.10"
+    },
+    {
+      "sku": "TESAIOT-CLAW-AI-MPY-DEVKIT",
+      "firmware_uuid": "39db58bd-f159-522d-8d48-377512c21df3",
+      "firmware_version": "2.8.11",
+      "board": "KIT_PSE84_AI",
+      "family": "CLAW",
+      "file": "bento-micropython-devkit__KIT_PSE84_AI__v2.8.11.hex",
+      "sha256": "ece2f51a527f34c32099f8ce8b986cde4f7c15f4b5399cfa324a9fb5cdbb0d58",
+      "status": "OK",
+      "board_verified": true,
+      "release": true,
+      "board_source": "fw-loader --info on KitProg3 0D0F1398012D2400 reported KIT_PSE84_AI on 2026-12-19; that board was flashed with this exact hex (sha256 ece2f51a...) on 2026-12-20: 6 resets, 6 WPA3 joins, address after 14.3 to 18.3 s, WPA2-only join 5 of 5",
+      "description": "Dev Kit เฟิร์มแวร์ 2.8.11: ต่อ Wi-Fi หลังรีเซ็ตเร็วขึ้น (ราว 14-18 วินาที จากเดิม 19-31 บนเราเตอร์ WPA3 ที่ทดสอบ), ต่อเครือข่าย WPA2 อย่างเดียวได้, ใช้ HTTPS พร้อม MQTT แบบ TLS ได้ ส่วนอื่นเหมือน 2.8.10",
+      "release_tag": "fw-mpy-v2.8.11"
     },
     {
       "sku": "TESAIOT-CLAW-EPC2-MPY",
