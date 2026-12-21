@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-21T09:35:01Z",
+  "generated_at": "2026-12-21T10:10:40Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -968,6 +968,21 @@
       "board_source": "fw-loader --info on KitProg3 1E0C033C03272400 reported KIT_PSE84_EVAL on 2026-12-17; that same probe's board was flashed with this exact hex (sha256 21f49d33...) on 2026-12-20, and version 1.6.4, Stop, file upload, paste, soft reset and a 15-minute MQTT group game were checked on it",
       "description": "Game console firmware for the PSoC Edge Eval Kit: write games in MicroPython or C with the BENTO API, pictures and sound. 1.6.4 reads the knob again and keeps typed text while many MQTT messages arrive.",
       "release_tag": "fw-eva-game-v1.6.4"
+    },
+    {
+      "sku": "TESAIOT-CLAW-EPC2-GAME",
+      "firmware_uuid": "9b0e7cdb-f851-5a50-80ae-0ac5f595dddc",
+      "firmware_version": "1.6.5",
+      "board": "KIT_PSE84_EVAL",
+      "family": "CLAW",
+      "file": "tesaiot-claw-epc2-game__KIT_EVAL_EPC2__v1.6.5.hex",
+      "sha256": "4d2e8c7cb2aee34b411b6e32c1258ca0107db0b98e0365e524e0c1f90d8f06d0",
+      "status": "OK",
+      "board_verified": true,
+      "release": true,
+      "board_source": "the Eva Kit whose KitProg3 probe fw-loader --info reported as KIT_PSE84_EVAL on 2026-12-21 14:38; that board was flashed with this exact hex (sha256 4d2e8c7c...) on 2026-12-21 16:40 and passed 30 of 30 hard resets with Wi-Fi joining by itself, a class-broker MQTT plain round trip and 20 of 20 held-PUBACK messages",
+      "description": "Game console firmware for the PSoC Edge Eval Kit: write games in MicroPython or C with the BENTO API, pictures and sound. 1.6.5 joins WPA2-only Wi-Fi and fixes a rare hang while joining WPA3 Wi-Fi.",
+      "release_tag": "fw-eva-game-v1.6.5"
     },
     {
       "sku": "TESAIOT-CLAW-EPC2-MPY",
