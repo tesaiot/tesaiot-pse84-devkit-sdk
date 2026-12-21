@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-21T10:50:40Z",
+  "generated_at": "2026-12-21T20:51:07Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -818,6 +818,21 @@
       "board_source": "KitProg3 0D0F1398012D2400 fw-loader --info reported KIT_PSE84_AI on 2026-12-21 17:49; that board was flashed with this exact hex (sha256 2d4170a2...) on 2026-12-21 17:25 and passed 36 of 36 command resets with Wi-Fi joining by itself and the class-broker MQTT plain and TLS round trips",
       "description": "Dev Kit เฟิร์มแวร์ 2.9.0: แก้บอร์ดค้างที่เกิดได้นานๆ ครั้งระหว่างต่อ Wi-Fi แบบ WPA3 (2.8.11 + แก้ 1 ข้อ)",
       "release_tag": "fw-mpy-v2.9.0"
+    },
+    {
+      "sku": "TESAIOT-CLAW-AI-MPY-DEVKIT",
+      "firmware_uuid": "39db58bd-f159-522d-8d48-377512c21df3",
+      "firmware_version": "2.9.1",
+      "board": "KIT_PSE84_AI",
+      "family": "CLAW",
+      "file": "bento-micropython-devkit__KIT_PSE84_AI__v2.9.1.hex",
+      "sha256": "b1b15e626b38727c5c0aa244afdce55bad37b080f1d0829643884481db06b262",
+      "status": "OK",
+      "board_verified": true,
+      "release": true,
+      "board_source": "KitProg3 0D0F1398012D2400 fw-loader --info reported KIT_PSE84_AI on 2026-12-22 03:50; that board was flashed with this exact hex (sha256 b1b15e62...) on 2026-12-22 at 02:56 and again at 03:37, and passed 60 of 60 resets with a TLS publish to BENTO Scene, 5 of 5 resets with the compass bus held, 10 of 10 pin resets with the watchdog running, and 3 of 3 simulated 60 s Wi-Fi losses",
+      "description": "Dev Kit เฟิร์มแวร์ 2.9.1: แก้เข็มทิศค้างหลังรีเซ็ตที่ทำให้บูตช้า 31 วินาที และคำสั่ง MQTT ไม่ค้างเมื่อการเชื่อมต่อหลุด",
+      "release_tag": "fw-mpy-v2.9.1"
     },
     {
       "sku": "TESAIOT-CLAW-EPC2-MPY",
