@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-22T03:24:53Z",
+  "generated_at": "2026-12-22T04:08:42Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -863,6 +863,21 @@
       "board_source": "KitProg3 0D0F1398012D2400 fw-loader --info reported KIT_PSE84_AI on 2026-12-22 08:43; that board was flashed with this exact hex (sha256 9ae18113...) on 2026-12-22 at 08:07, verified 6408300 bytes, and passed 10 of 10 resets with a TLS publish to BENTO Scene and 10 of 10 TLS 1.3 connections with the hybrid key exchange to BENTO Scene and to TESAIoT Community Edition",
       "description": "Dev Kit เฟิร์มแวร์ 2.9.3: TLS 1.3 เสนอการแลกกุญแจแบบผสม X25519MLKEM768 ก่อน และใช้เมื่อเซิร์ฟเวอร์รองรับ",
       "release_tag": "fw-mpy-v2.9.3"
+    },
+    {
+      "sku": "TESAIOT-CLAW-AI-MPY-DEVKIT",
+      "firmware_uuid": "39db58bd-f159-522d-8d48-377512c21df3",
+      "firmware_version": "2.9.4",
+      "board": "KIT_PSE84_AI",
+      "family": "CLAW",
+      "file": "bento-micropython-devkit__KIT_PSE84_AI__v2.9.4.hex",
+      "sha256": "f5e3eda22bcc292ab887f7b1a65cdb7cb94eed0ba0136a9bcfc5d9ce6838f7c9",
+      "status": "OK",
+      "board_verified": true,
+      "release": true,
+      "board_source": "KitProg3 0D0F1398012D2400 fw-loader --info reported KIT_PSE84_AI on 2026-12-22 11:04; that board was flashed with this exact hex (sha256 f5e3eda2...) on 2026-12-22 at 10:59, verified 6408868 bytes, and passed 9 of 9 C microphone runs on a crowded heap, 10 of 10 resets to Wi-Fi, 10 of 10 TLS 1.3 connections with the hybrid key exchange to BENTO Scene, and 1,000 TLS 1.3 messages in order",
+      "description": "Dev Kit เฟิร์มแวร์ 2.9.4: แก้ตัวอย่างไมโครโฟนภาษา C ที่บางครั้งเริ่มไม่ได้เพราะหน่วยความจำไม่พอ",
+      "release_tag": "fw-mpy-v2.9.4"
     },
     {
       "sku": "TESAIOT-CLAW-EPC2-MPY",
