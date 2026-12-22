@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-22T01:43:29Z",
+  "generated_at": "2026-12-22T02:12:03Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -1553,6 +1553,21 @@
       "board_source": "the Eva Kit whose KitProg3 probe fw-loader --info reported as KIT_PSE84_EVAL on 2026-12-21 14:38; that board was flashed with this exact hex (sha256 29c89578...) on 2026-12-21 16:16 and passed 30 of 30 command resets with Wi-Fi joining by itself and the class-broker MQTT plain and TLS round trips",
       "description": "Eva Kit เฟิร์มแวร์ 1.14.1: แก้บอร์ดค้างที่เกิดได้นานๆ ครั้งระหว่างต่อ Wi-Fi แบบ WPA3 (1.14.0 + แก้ 1 ข้อ)",
       "release_tag": "fw-eva-mpy-v1.14.1"
+    },
+    {
+      "sku": "TESAIOT-CLAW-EPC2-MPY",
+      "firmware_uuid": "1b899225-533d-54c4-acae-d56188edb591",
+      "firmware_version": "1.14.2",
+      "board": "KIT_PSE84_EVAL",
+      "family": "CLAW",
+      "file": "tesaiot-claw-epc2-mpy__KIT_EVAL_EPC2__v1.14.2.hex",
+      "sha256": "ca524af8fd6a6860adc7803b3404ffa0c44271416bde9f5d35449887348e39f4",
+      "status": "OK",
+      "board_verified": true,
+      "release": true,
+      "board_source": "the Eva Kit whose KitProg3 probe fw-loader --info reported as KIT_PSE84_EVAL on 2026-12-22 09:11; that board was flashed with this exact hex (sha256 ca524af8...) on 2026-12-22 07:39 and passed 30 command resets with Wi-Fi joining by itself and MQTT over TLS connecting at the first try",
+      "description": "Eva Kit เฟิร์มแวร์ 1.14.2: Wi-Fi ที่โปรแกรมต่อเองไม่หลุด, เข็มทิศอ่านได้หลังรีเซ็ต, mqtt ไม่ค้างเมื่อสายหลุด, ใช้ f-string ได้",
+      "release_tag": "fw-eva-mpy-v1.14.2"
     }
   ]
 }
