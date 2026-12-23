@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-23T12:37:15Z",
+  "generated_at": "2026-12-23T18:17:52Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -923,6 +923,21 @@
       "board_source": "KitProg3 0D0F1398012D2400 fw-loader --info reported KIT_PSE84_AI on 2026-12-23 19:14; that board was flashed with this exact hex (sha256 56c9e6e9...) on 2026-12-23 at 19:13, verified 6411124 bytes; the nine widgets showed Thai marks stacked on its screen, and .text() of Roller, Dropdown, Label and Button read back the Thai written",
       "description": "Dev Kit เฟิร์มแวร์ 2.9.7: ภาษาไทยในตาราง รายการ เมนู และวิดเจ็ตอื่นทุกตัว แสดงสระและวรรณยุกต์ซ้อนถูกตำแหน่ง",
       "release_tag": "fw-mpy-v2.9.7"
+    },
+    {
+      "sku": "TESAIOT-CLAW-AI-MPY-DEVKIT",
+      "firmware_uuid": "39db58bd-f159-522d-8d48-377512c21df3",
+      "firmware_version": "2.9.8",
+      "board": "KIT_PSE84_AI",
+      "family": "CLAW",
+      "file": "bento-micropython-devkit__KIT_PSE84_AI__v2.9.8.hex",
+      "sha256": "ac9d9c71b072841659246269d61880993bb76ad356e09c4909efdb4c89f49df2",
+      "status": "OK",
+      "board_verified": true,
+      "release": true,
+      "board_source": "KitProg3 0D0F1398012D2400 fw-loader --info reported KIT_PSE84_AI on 2026-12-23 22:45; that board was flashed with this exact hex (sha256 ac9d9c71...) on 2026-12-24, and passed three flash-and-run rounds on it",
+      "description": "Dev Kit เฟิร์มแวร์ 2.9.8: เปลี่ยนจอรัวๆ ไม่หาย ข้อความยาว 2,000 ไบต์ และแก้ไมค์กับเกม",
+      "release_tag": "fw-mpy-v2.9.8"
     },
     {
       "sku": "TESAIOT-CLAW-EPC2-MPY",
