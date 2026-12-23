@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-23T12:14:40Z",
+  "generated_at": "2026-12-23T12:37:15Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -1658,6 +1658,21 @@
       "board_source": "the Eva Kit on KitProg3 probe 181F13F9001E2400, which fw-loader --info reported as KIT_PSE84_EVAL on 2026-12-22 10:24; that board was flashed with this exact hex (sha256 5147ead1...) on 2026-12-22 15:12, verified 6271768 bytes, booted to the REPL (MicroPython banner dated 2026-12-22, BENTO EVAL_EPC2), heap 160064 B, mqtt module loaded. TLS on ports 8883/8884 was not run on this Eva build; the same TLS fix passed on Dev Kit 2.9.5.",
       "description": "Eva Kit เฟิร์มแวร์ 1.14.4: TLS 1.3 ต่อได้แม้เซิร์ฟเวอร์ตอบ HelloRetryRequest ขอ x25519 พร้อม cookie (ยังเสนอ X25519MLKEM768 ก่อน)",
       "release_tag": "fw-eva-mpy-v1.14.4"
+    },
+    {
+      "sku": "TESAIOT-CLAW-EPC2-MPY",
+      "firmware_uuid": "1b899225-533d-54c4-acae-d56188edb591",
+      "firmware_version": "1.14.5",
+      "board": "KIT_PSE84_EVAL",
+      "family": "CLAW",
+      "file": "tesaiot-claw-epc2-mpy__KIT_EVAL_EPC2__v1.14.5.hex",
+      "sha256": "4fb97a08b75a4c7206dc13b3875b1b5c33832bf6b339c8c88a84fd46dd107d84",
+      "status": "OK",
+      "board_verified": true,
+      "release": true,
+      "board_source": "the Eva Kit on KitProg3 probe 181F13F9001E2400, which fw-loader --info reported as KIT_PSE84_EVAL on 2026-12-23 19:35; that board was flashed with this exact hex (sha256 4fb97a08...) on 2026-12-23 19:32, verified 6273400 bytes, reported version 1.14.5, showed Thai marks stacked in all 9 widgets on its screen with byte-exact readback, returned True/False from tesaiot.publish() as the broker acked/did not ack/dropped against a LAN TLS 1.3 test broker (100 of 100 True in order), and connected to the TESAIoT Platform with its stored serverTLS account with 3 of 3 publishes True. Not run with this file: mTLS with the secure-core key, publish() on Wi-Fi loss.",
+      "description": "Eva Kit เฟิร์มแวร์ 1.14.5: สระและวรรณยุกต์ไทยซ้อนถูกในทุก widget และ tesaiot.publish() คืน True เมื่อ broker ตอบรับ, False เมื่อไม่ตอบรับหรือหลุด",
+      "release_tag": "fw-eva-mpy-v1.14.5"
     }
   ]
 }
