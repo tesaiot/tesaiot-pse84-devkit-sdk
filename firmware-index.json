@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-23T18:17:52Z",
+  "generated_at": "2026-12-23T18:40:06Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -1688,6 +1688,21 @@
       "board_source": "the Eva Kit on KitProg3 probe 181F13F9001E2400, which fw-loader --info reported as KIT_PSE84_EVAL on 2026-12-23 19:35; that board was flashed with this exact hex (sha256 4fb97a08...) on 2026-12-23 19:32, verified 6273400 bytes, reported version 1.14.5, showed Thai marks stacked in all 9 widgets on its screen with byte-exact readback, returned True/False from tesaiot.publish() as the broker acked/did not ack/dropped against a LAN TLS 1.3 test broker (100 of 100 True in order), and connected to the TESAIoT Platform with its stored serverTLS account with 3 of 3 publishes True. Not run with this file: mTLS with the secure-core key, publish() on Wi-Fi loss.",
       "description": "Eva Kit เฟิร์มแวร์ 1.14.5: สระและวรรณยุกต์ไทยซ้อนถูกในทุก widget และ tesaiot.publish() คืน True เมื่อ broker ตอบรับ, False เมื่อไม่ตอบรับหรือหลุด",
       "release_tag": "fw-eva-mpy-v1.14.5"
+    },
+    {
+      "sku": "TESAIOT-CLAW-EPC2-MPY",
+      "firmware_uuid": "1b899225-533d-54c4-acae-d56188edb591",
+      "firmware_version": "1.14.6",
+      "board": "KIT_PSE84_EVAL",
+      "family": "CLAW",
+      "file": "tesaiot-claw-epc2-mpy__KIT_EVAL_EPC2__v1.14.6.hex",
+      "sha256": "577535cb48d78b30bf11a1d05bc06d18e319ca1200c46335839188b10735cf9d",
+      "status": "OK",
+      "board_verified": true,
+      "release": true,
+      "board_source": "the Eva Kit on KitProg3 probe 181F13F9001E2400, which fw-loader --info reported as KIT_PSE84_EVAL on 2026-12-24 00:48; that board was flashed with this exact hex (sha256 577535cb...) on 2026-12-24 and passed three flash-and-run rounds and a 2,000-byte text test",
+      "description": "Eva Kit เฟิร์มแวร์ 1.14.6: เปลี่ยนจอรัวๆ ไม่หาย ข้อความยาว 2,000 ไบต์ และแก้ไมค์กับเกม",
+      "release_tag": "fw-eva-mpy-v1.14.6"
     }
   ]
 }
