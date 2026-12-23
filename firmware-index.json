@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-22T19:14:16Z",
+  "generated_at": "2026-12-23T12:14:40Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -908,6 +908,21 @@
       "board_source": "KitProg3 0D0F1398012D2400 fw-loader --info reported KIT_PSE84_AI on 2026-12-23 02:13; that board was flashed with this exact hex (sha256 52aab212...) on 2026-12-23 at 02:08, verified 6411052 bytes, and passed 28 of 28 checks against a test broker on the LAN",
       "description": "Dev Kit เฟิร์มแวร์ 2.9.6: แก้ด้านความปลอดภัยเรื่องใบรับรองผ่าน MQTT และ tesaiot.publish() คืน True เมื่อ broker ยืนยันแล้วเท่านั้น (แนะนำให้อัปเดต)",
       "release_tag": "fw-mpy-v2.9.6"
+    },
+    {
+      "sku": "TESAIOT-CLAW-AI-MPY-DEVKIT",
+      "firmware_uuid": "39db58bd-f159-522d-8d48-377512c21df3",
+      "firmware_version": "2.9.7",
+      "board": "KIT_PSE84_AI",
+      "family": "CLAW",
+      "file": "bento-micropython-devkit__KIT_PSE84_AI__v2.9.7.hex",
+      "sha256": "56c9e6e92fae78dfac79c14c3fe105d63cc217e246d7489084d30262efb3dd3f",
+      "status": "OK",
+      "board_verified": true,
+      "release": true,
+      "board_source": "KitProg3 0D0F1398012D2400 fw-loader --info reported KIT_PSE84_AI on 2026-12-23 19:14; that board was flashed with this exact hex (sha256 56c9e6e9...) on 2026-12-23 at 19:13, verified 6411124 bytes; the nine widgets showed Thai marks stacked on its screen, and .text() of Roller, Dropdown, Label and Button read back the Thai written",
+      "description": "Dev Kit เฟิร์มแวร์ 2.9.7: ภาษาไทยในตาราง รายการ เมนู และวิดเจ็ตอื่นทุกตัว แสดงสระและวรรณยุกต์ซ้อนถูกตำแหน่ง",
+      "release_tag": "fw-mpy-v2.9.7"
     },
     {
       "sku": "TESAIOT-CLAW-EPC2-MPY",
