@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-24T13:00:31Z",
+  "generated_at": "2026-12-24T13:27:25Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -1718,6 +1718,21 @@
       "board_source": "the Eva Kit on KitProg3 probe 181F13F9001E2400, which fw-loader --info reported as KIT_PSE84_EVAL on 2026-12-24 00:48; that board was flashed with this exact hex (sha256 577535cb...) on 2026-12-24 and passed three flash-and-run rounds and a 2,000-byte text test",
       "description": "Eva Kit เฟิร์มแวร์ 1.14.6: เปลี่ยนจอรัวๆ ไม่หาย ข้อความยาว 2,000 ไบต์ และแก้ไมค์กับเกม",
       "release_tag": "fw-eva-mpy-v1.14.6"
+    },
+    {
+      "sku": "TESAIOT-CLAW-EPC2-MPY",
+      "firmware_uuid": "1b899225-533d-54c4-acae-d56188edb591",
+      "firmware_version": "1.14.7",
+      "board": "KIT_PSE84_EVAL",
+      "family": "CLAW",
+      "file": "tesaiot-claw-epc2-mpy__KIT_EVAL_EPC2__v1.14.7.hex",
+      "sha256": "2dcdc81ec5f4f50a4005ae032bd73f9b8d5392002f3cf932d0fb881cf45f16fb",
+      "status": "OK",
+      "board_verified": true,
+      "release": true,
+      "board_source": "the Eva Kit on KitProg3 probe 181F13F9001E2400, which fw-loader --info reported as KIT_PSE84_EVAL on 2026-12-24 00:48; that board was flashed with this exact hex (sha256 2dcdc81e...) on 2026-12-24 20:05 and passed 20 rounds of two encrypted connections, pairing with the released Scene 0.9.6 and 30 resets",
+      "description": "Eva Kit เฟิร์มแวร์ 1.14.7: ต่อ MQTT แบบเข้ารหัสสองที่พร้อมกันไม่ค้าง จับคู่ Scene ลองใหม่เองและบอกสาเหตุ",
+      "release_tag": "fw-eva-mpy-v1.14.7"
     }
   ]
 }
