@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-23T18:40:06Z",
+  "generated_at": "2026-12-24T13:00:31Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -938,6 +938,21 @@
       "board_source": "KitProg3 0D0F1398012D2400 fw-loader --info reported KIT_PSE84_AI on 2026-12-23 22:45; that board was flashed with this exact hex (sha256 ac9d9c71...) on 2026-12-24, and passed three flash-and-run rounds on it",
       "description": "Dev Kit เฟิร์มแวร์ 2.9.8: เปลี่ยนจอรัวๆ ไม่หาย ข้อความยาว 2,000 ไบต์ และแก้ไมค์กับเกม",
       "release_tag": "fw-mpy-v2.9.8"
+    },
+    {
+      "sku": "TESAIOT-CLAW-AI-MPY-DEVKIT",
+      "firmware_uuid": "39db58bd-f159-522d-8d48-377512c21df3",
+      "firmware_version": "2.9.9",
+      "board": "KIT_PSE84_AI",
+      "family": "CLAW",
+      "file": "bento-micropython-devkit__KIT_PSE84_AI__v2.9.9.hex",
+      "sha256": "05d4db61bb6194dcd3c10309f046efaacb115ce8db56eaf62b36eb732b933ac3",
+      "status": "OK",
+      "board_verified": true,
+      "release": true,
+      "board_source": "KitProg3 0D0F1398012D2400 fw-loader --info reported KIT_PSE84_AI on 2026-12-23 22:45; the same board was flashed with this exact hex (sha256 05d4db61...) on 2026-12-24 13:41 and passed pairing with a BENTO Scene window, 20 rounds of two encrypted connections, and the released Scene 0.9.6 (pair, encrypted connect and publish, pair again, used code, on 2026-12-24 19:59)",
+      "description": "Dev Kit เฟิร์มแวร์ 2.9.9: ต่อ MQTT แบบเข้ารหัสสองที่พร้อมกันไม่ค้าง จับคู่ Scene ลองใหม่เองและบอกสาเหตุ",
+      "release_tag": "fw-mpy-v2.9.9"
     },
     {
       "sku": "TESAIOT-CLAW-EPC2-MPY",
