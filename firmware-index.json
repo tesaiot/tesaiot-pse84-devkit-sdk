@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-24T13:27:25Z",
+  "generated_at": "2026-12-29T03:32:38Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -953,6 +953,21 @@
       "board_source": "KitProg3 0D0F1398012D2400 fw-loader --info reported KIT_PSE84_AI on 2026-12-23 22:45; the same board was flashed with this exact hex (sha256 05d4db61...) on 2026-12-24 13:41 and passed pairing with a BENTO Scene window, 20 rounds of two encrypted connections, and the released Scene 0.9.6 (pair, encrypted connect and publish, pair again, used code, on 2026-12-24 19:59)",
       "description": "Dev Kit เฟิร์มแวร์ 2.9.9: ต่อ MQTT แบบเข้ารหัสสองที่พร้อมกันไม่ค้าง จับคู่ Scene ลองใหม่เองและบอกสาเหตุ",
       "release_tag": "fw-mpy-v2.9.9"
+    },
+    {
+      "sku": "TESAIOT-CLAW-AI-MPY-DEVKIT",
+      "firmware_uuid": "39db58bd-f159-522d-8d48-377512c21df3",
+      "firmware_version": "2.10.0",
+      "board": "KIT_PSE84_AI",
+      "family": "CLAW",
+      "file": "bento-micropython-devkit__KIT_PSE84_AI__v2.10.0.hex",
+      "sha256": "08f3ae4796bd928f902aa2c0e89cec27ca42c71a161e424db806adc14e6e8d59",
+      "status": "OK",
+      "board_verified": true,
+      "release": true,
+      "board_source": "KitProg3 0D0F1398012D2400 fw-loader --info reported KIT_PSE84_AI on 2026-12-23 22:45; the same board was flashed with this exact hex (sha256 08f3ae47...) on 2026-12-29 06:14 and passed the board checks of 29 Dec; known limit: silences at a weak Wi-Fi signal, also in 2.9.9",
+      "description": "Dev Kit เฟิร์มแวร์ 2.10.0: กด Stop หยุดได้แม้อยู่ใน schedule() หรือ HTTPS และค่าเข็มทิศเป็นตัวเลขชุดใหม่",
+      "release_tag": "fw-mpy-v2.10.0"
     },
     {
       "sku": "TESAIOT-CLAW-EPC2-MPY",
