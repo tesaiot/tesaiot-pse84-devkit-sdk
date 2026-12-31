@@ -122,7 +122,7 @@ chip access alone.
 
 For licensing and technical support:
 
-- Email: support@tesaiot.com
+- Email: contact@tesa.or.th
 - Website: https://tesaiot.com
 
 ---
