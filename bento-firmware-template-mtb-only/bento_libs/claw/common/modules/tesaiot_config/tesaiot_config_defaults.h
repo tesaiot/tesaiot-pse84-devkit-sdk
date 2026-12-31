@@ -46,11 +46,11 @@
 /*******************************************************************************
  * HTTPS Defaults (Mode 3)
  * Preferred: tesaiot.com:9444 (direct nginx, no SNI — best for MCU)
- * Fallback:  api.tesaiot.com:443 (via APISIX, needs SNI)
+ * Fallback:  api.tesaiot.dev:443 (via APISIX, needs SNI)
  * Endpoint:  /api/v1/devices/{device_id}/telemetry  (device-specific)
  *         or /api/v1/telemetry                       (generic alt)
  ******************************************************************************/
-#define TESAIOT_DEFAULT_API_HOST        "api.tesaiot.com"
+#define TESAIOT_DEFAULT_API_HOST        "api.tesaiot.dev"
 #define TESAIOT_DEFAULT_API_PORT        443
 #define TESAIOT_DEFAULT_API_ENDPOINT    "/api/v1/telemetry"
 #define TESAIOT_DEFAULT_API_KEY_HEADER  "X-API-Key"

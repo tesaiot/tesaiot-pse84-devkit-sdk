@@ -18,7 +18,7 @@ Plaintext HTTP, for keyless public endpoints that carry nothing worth hiding (th
 bool claw_https_connect(const char *host, uint16_t port, const char *api_key);
 ```
 
-Connect to TESAIoT APISIX gateway. host: APISIX hostname (e.g., "api.tesaiot.com") port: HTTPS port (typically 443) api_key: device API key for key-auth plugin Returns true on success.
+Connect to TESAIoT APISIX gateway. host: APISIX hostname (e.g., "api.tesaiot.dev") port: HTTPS port (typically 443) api_key: device API key for key-auth plugin Returns true on success.
 
 ### `claw_https_connected`
 

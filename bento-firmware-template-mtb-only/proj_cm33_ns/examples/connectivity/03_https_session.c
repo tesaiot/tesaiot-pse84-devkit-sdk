@@ -60,7 +60,7 @@
 
 /* Edit these three for your deployment. The gateway rejects an empty key. */
 #ifndef EXAMPLE_API_HOST
-#define EXAMPLE_API_HOST     "api.tesaiot.com"
+#define EXAMPLE_API_HOST     "api.tesaiot.dev"
 #endif
 #ifndef EXAMPLE_API_PORT
 #define EXAMPLE_API_PORT     (443u)

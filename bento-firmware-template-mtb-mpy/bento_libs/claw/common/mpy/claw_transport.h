@@ -23,7 +23,7 @@
 bool claw_https_connected(void);
 
 /* Connect to TESAIoT APISIX gateway.
- * host: APISIX hostname (e.g., "api.tesaiot.com")
+ * host: APISIX hostname (e.g., "api.tesaiot.dev")
  * port: HTTPS port (typically 443)
  * api_key: device API key for key-auth plugin
  * Returns true on success. */
