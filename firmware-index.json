@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-30T14:04:05Z",
+  "generated_at": "2027-01-02T03:01:16Z",
   "firmware": [
     {
       "sku": "TESAIOT-CLAW-AI-GAME",
@@ -1763,6 +1763,21 @@
       "board_source": "the Eva Kit on KitProg3 probe 181F13F9001E2400, which fw-loader --info reported as KIT_PSE84_EVAL on 2026-12-24 00:48; that board was flashed with this exact hex (sha256 2dcdc81e...) on 2026-12-24 20:05 and passed 20 rounds of two encrypted connections, pairing with the released Scene 0.9.6 and 30 resets",
       "description": "Eva Kit เฟิร์มแวร์ 1.14.7: ต่อ MQTT แบบเข้ารหัสสองที่พร้อมกันไม่ค้าง จับคู่ Scene ลองใหม่เองและบอกสาเหตุ",
       "release_tag": "fw-eva-mpy-v1.14.7"
+    },
+    {
+      "sku": "TESAIOT-CLAW-EPC2-MPY",
+      "firmware_uuid": "1b899225-533d-54c4-acae-d56188edb591",
+      "firmware_version": "1.14.8",
+      "board": "KIT_PSE84_EVAL",
+      "family": "CLAW",
+      "file": "tesaiot-claw-epc2-mpy__KIT_EVAL_EPC2__v1.14.8.hex",
+      "sha256": "24643464d8c81b8692387b59db75c30d91304a6bbed76d7f3a7a23e50931de27",
+      "status": "OK",
+      "board_verified": true,
+      "release": true,
+      "board_source": "the Eva Kit on KitProg3 probe 181F13F9001E2400, which fw-loader --info reported as KIT_PSE84_EVAL on 2026-12-24 00:48; that board was flashed with this exact hex (sha256 24643464...) on 2027-01-02 02:50 and passed the saved-level restarts, the screen and SW2 test by hand, and a C program from BENTO IDE rc.200 with its stop",
+      "description": "Eva Kit เฟิร์มแวร์ 1.14.8: เวลา UTC ตรงมาตรฐาน Python ปุ่ม SW2 ใช้ได้ ระดับ Edge AI ที่บันทึกไว้ไม่หาย และกด Stop ระหว่าง HTTPS ได้",
+      "release_tag": "fw-eva-mpy-v1.14.8"
     }
   ]
 }
